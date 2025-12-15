@@ -3,12 +3,16 @@
     <div class="explain">
       <h1>שינוי פרמטר שנת מס</h1>
       <p><mark>שימו לב לשינוי פרמטר שנת מס</mark></p>
-      <p>את הפעולה יש לבצע ב- 01/01/2023 בבוקר או בסוף יום -30/12/2022.</p>
+      <p>את הפעולה יש לבצע ב- 01/01/2026 בבוקר או בסוף יום -31/12/2025.</p>
       <p>מהתפריט הראשי לוחצים <b>תחזוקת מערכת</b>-----><br><b>פרמטרים</b>----> לוחצים <b>כללי</b> בפינה השמאלית העליונה
       </p>
-      <p>יש לשנות את <mark>פרמטר שנת מס</mark> ל- <b>2023</b></p>
+      <p>יש לשנות את <mark>פרמטר שנת מס</mark> ל- <b>2026</b></p>
       <p>לסיום הפעולה יש ללחוץ <mark>אישור</mark> <b>למטה בצד ימין</b></p>
-      <img src="../assets/jpg/ppage15.jpg" alt="">
+      <img src="../assets/jpg/2026.jpg" alt="">
+
+      <p><mark>מספר הקצאה יורד ל-10000</mark><br>יש לשנות לפי התמונה הבאה:</p>
+      <img src="../assets/jpg/2026-a.jpg" alt="">
+
       <p>בהצלחה, ובברכת שנה מוצלחת. <mark>ממיטל מחשבים</mark>.</p>
     </div>
   </div>
@@ -32,6 +36,7 @@ export default {
 <!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .end-year {
+  font-size: large;
   text-align: center;
   flex-grow: 1;
 }
@@ -46,7 +51,7 @@ h1 {
 }
 
 p {
-  margin: 1.5% 0;
+  margin: 1% 0;
 }
 
 mark {
