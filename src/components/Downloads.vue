@@ -11,10 +11,10 @@
       <div class="security-notice">
         <div class="notice-icon">🛡️</div>
         <div>
-          <p>
-            אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
-            ללחוץ מידע נוסף, הפעל בכל מקרה 
-          </p>
+         <p style="text-align: right; direction: rtl;">
+                 אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
+                  ללחוץ מידע נוסף, הפעל בכל מקרה
+         </p>
           <div class="security-steps">
             <span>More info</span>
             <span class="arrow">←</span>
