@@ -10,7 +10,7 @@
 
       <div class="security-notice">
         <div>
-         <p style= "text-align: right; font-size: 10px; direction: rtl;">
+         <p style= "text-align: right; font-size: 12px; direction: rtl;">
                  אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
                   ללחוץ מידע נוסף, הפעל בכל מקרה
                  
