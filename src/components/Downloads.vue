@@ -1,9 +1,7 @@
 <template>
   <div class="downloads" dir="rtl">
     <div class="downloads-header">
-      <div class="header-icon">📥</div>
       <h1>מרכז ההורדות</h1>
-      <p>כל הקבצים והתוכנות זמינים להורדה במקום אחד</p>
     </div>
 
     <div class="downloads-container">
