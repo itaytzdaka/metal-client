@@ -10,15 +10,15 @@
 
       <div class="security-notice">
         <div>
-         <p style= "text-align: right; font-size: 14px; direction: rtl;">
-                 אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
-                  ללחוץ מידע נוסף, הפעל בכל מקרה
-                 
-                  אם ההודעה באנגלית  נא ללחוץ 
-                   More info,  Run Anyway
-                
-         </p>
-         
+        <p style="text-align: right; font-size: 14px; direction: rtl; line-height: 1.8;">
+              אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
+              <br>
+              ללחוץ מידע נוסף, הפעל בכל מקרה.
+              <br><br>
+              אם ההודעה באנגלית, נא ללחוץ:
+             <br>
+              <span dir="ltr">More info → Run Anyway</span>
+        </p>
         </div>
       </div>
 
