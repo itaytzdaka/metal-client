@@ -6,7 +6,7 @@
         <p>עדכון API v2:</p><a href="/downloads/m2023.exe" download>להורדה</a>
       </div> -->
       <div>
-        <p>תוכנית סוף שנה 2027 יישום:</p><a href="/downloads/2027.exe" download>להורדה</a>
+        אם הדפדפן מציג התראת אבטחה, בחר/י  הפעל בכל מקרה
       </div>
       <div>
         <p>תוכנית סוף שנה 2027 קובץ דחוס  - זיפ:</p><a href="/downloads/2027.zip" download>להורדה</a>
