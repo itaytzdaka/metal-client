@@ -13,14 +13,11 @@
          <p style= "text-align: right; font-size: 10px; direction: rtl;">
                  אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
                   ללחוץ מידע נוסף, הפעל בכל מקרה
-                 באנגלית
+                 
+                  אם ההודעה באנגלית  נא ללחוץ  More info,  Run Anyway
                 
          </p>
-          <div class="security-steps">
-            <span>More info</span>
-            <span class="arrow">---<</span>
-            <span>Run anyway</span>
-          </div>
+         
         </div>
       </div>
 
