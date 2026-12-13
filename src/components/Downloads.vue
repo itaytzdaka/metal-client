@@ -6,8 +6,9 @@
         <p>עדכון API v2:</p><a href="/downloads/m2023.exe" download>להורדה</a>
       </div> -->
       <div>
-        אם הדפדפן מציג התראת אבטחה, בחר/י  הפעל בכל מקרה
-      </div>
+      אם הדפדפן מציג הערת אבטחה, ללחוץ מידע נוסף הפעל בכל מקרה
+      More info, Run anyway
+      </div> 
       <div>
         <p>תוכנית סוף שנה 2027 קובץ דחוס  - זיפ:</p><a href="/downloads/2027.zip" download>להורדה</a>
       </div>
