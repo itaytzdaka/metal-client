@@ -11,10 +11,9 @@
       <div class="security-notice">
         <div class="notice-icon">🛡️</div>
         <div>
-          <h3>הערת אבטחה חשובה</h3>
           <p>
             אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
-            יש ללחוץ על:
+            ללחוץ מידע נוסף, הפעל בכל מקרה 
           </p>
           <div class="security-steps">
             <span>More info</span>
