@@ -11,7 +11,7 @@
       <div class="security-notice">
         <div class="notice-icon">🛡️</div>
         <div>
-         <p style="text-align: right; direction: rtl;">
+         <p style= "text-align: right; direction: rtl;">
                  אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
                   ללחוץ מידע נוסף, הפעל בכל מקרה
          </p>
