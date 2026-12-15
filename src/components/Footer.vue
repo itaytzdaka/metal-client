@@ -1,36 +1,58 @@
 <template>
-  <div class="footer">
-    <div class="container">
-      <span>עיצוב והקמה: איתי צדקה. כל הזכויות שמורות למיטל מחשבים.</span>
-      <span class="ltr">©2003-{{ date.getFullYear() }} Metal Computers All Rights Reserved.</span>
+  <footer class="on-dark">
+    <div class="wrap">
+      <span>© 2003–{{ year }} מיטל מחשבים. כל הזכויות שמורות.</span>
+      <nav aria-label="קישורי תחתית">
+        <ul>
+          <li><router-link to="/multicat">מדריך ממשק מר"מ</router-link></li>
+          <li><router-link to="/sitemap">מפת אתר</router-link></li>
+        </ul>
+      </nav>
     </div>
-  </div>
+  </footer>
 </template>
 
 <script setup>
-const date = new Date()
+const year = new Date().getFullYear()
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.footer {
-  display: flex;
-  align-items: center;
-  min-height: 50px;
-  padding: 1rem 0;
-  color: rgb(116, 116, 116);
-  background: #000000;
+footer {
+  background: var(--navy-deep);
+  color: var(--on-dark-muted);
+  font-size: 0.9375rem;
 }
 
-.container {
-  width: 90%;
-  height: 100%;
+.wrap,
+ul {
   display: flex;
+  flex-wrap: wrap;
+}
+
+.wrap {
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-block: 2rem;
 }
 
-.ltr {
-  direction: ltr;
+ul {
+  gap: 0 1.25rem;
+}
+
+a {
+  display: block;
+  padding-block: 0.625rem;
+  color: #fff;
+}
+
+a:hover {
+  color: var(--pink);
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding-block: 1.5rem;
+  }
 }
 </style>

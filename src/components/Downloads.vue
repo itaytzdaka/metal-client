@@ -1,307 +1,227 @@
 <template>
-  <div class="downloads" dir="rtl">
-    <div class="downloads-header">
-      <h1>מרכז ההורדות</h1>
-    </div>
+  <div>
+    <PageHero title="הורדות ועדכונים" text="קבצי עדכון ותוכניות עזר ללקוחות מיטל מחשבים." />
 
-    <div class="downloads-container">
-
-      <div class="security-notice">
-        <div>
-        <p style="text-align: right; font-size: 14px; direction: rtl; line-height: 1.8;">
-              אם הדפדפן מציג הודעת אבטחה במהלך ההורדה,
-              <br>
-              ללחוץ מידע נוסף, הפעל בכל מקרה.
-              <br><br>
-              אם ההודעה באנגלית, נא ללחוץ:
-             <br>
-              <span dir="ltr">More info → Run Anyway</span>
-        </p>
+    <section class="wrap files" aria-labelledby="files-title">
+      <SectionHeading id="files-title">קבצים להורדה</SectionHeading>
+      <article>
+        <span class="icon-tile file-icon">
+          <BaseIcon name="box" :size="32" />
+        </span>
+        <div class="info">
+          <div class="name">
+            <h3>תוכנית סוף שנה {{ taxYear }}</h3>
+            <span class="badge">חדש</span>
+          </div>
+          <p>תוכנית העזר למעבר לשנת המס החדשה.</p>
+          <p class="meta">קובץ דחוס ZIP · <router-link to="/end-year">הוראות סוף שנה ←</router-link></p>
         </div>
-      </div>
-
-      <div class="download-card">
-        <div class="file-icon">📦</div>
-
-        <div class="file-info">
-          <h2>תוכנית סוף שנה 2027</h2>
-          <p>קובץ דחוס ZIP</p>
-        </div>
-
-        <a
-          href="/downloads/2027.zip"
-          download
-          class="download-button"
-        >
-          <span>⬇</span>
-          להורדת הקובץ
+        <a :href="'/downloads/' + taxYear + '.zip'" download class="btn btn--primary">
+          <BaseIcon name="download" :size="22" :stroke="2" />
+          <span>הורדת הקובץ<span class="visually-hidden"> – תוכנית סוף שנה {{ taxYear }}</span></span>
         </a>
+      </article>
+    </section>
+
+    <section class="wrap warning" aria-labelledby="warning-title">
+      <div class="box">
+        <span class="icon-tile icon-tile--light">
+          <BaseIcon name="shield" :stroke="2" />
+        </span>
+        <div class="text">
+          <h2 id="warning-title">הדפדפן או Windows מציגים אזהרת אבטחה?</h2>
+          <p>זה צפוי בקבצי התקנה. כדי להמשיך:</p>
+          <div class="grid messages">
+            <div class="message">
+              <h3>הודעה בעברית</h3>
+              <ol class="key-path">
+                <li><kbd>מידע נוסף</kbd></li>
+                <li><kbd>הפעל בכל מקרה</kbd></li>
+              </ol>
+            </div>
+            <div class="message">
+              <h3>הודעה באנגלית</h3>
+              <ol class="key-path" dir="ltr" lang="en">
+                <li><kbd>More info</kbd></li>
+                <li><kbd>Run anyway</kbd></li>
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-    </div>
-
-    <div class="downloads-footer">
-      כל הזכויות שמורות © 2027
-    </div>
+    <HelpBand title="נתקלתם בבעיה בהורדה?" text="התקשרו אלינו ונעזור לכם להתקין." />
   </div>
 </template>
 
-<style scoped>
-.downloads {
-  min-height: 100vh;
-  padding: 60px 20px;
-  background: linear-gradient(135deg, #eef2ff, #f8fafc);
-  font-family: Arial, sans-serif;
-  color: #1e293b;
-}
-
-.downloads-header {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.header-icon {
-  font-size: 48px;
-  margin-bottom: 12px;
-}
-
-.downloads-header h1 {
-  font-size: 34px;
-  margin: 0 0 12px;
-  color: #1e3a8a;
-}
-
-.downloads-header p {
-  color: #64748b;
-  font-size: 16px;
-}
-
-.downloads-container {
-  max-width: 750px;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.security-notice {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  background: #fff8e7;
-  border: 1px solid #f5d58b;
-  border-radius: 14px;
-  padding: 22px;
-}
-
-.notice-icon {
-  font-size: 30px;
-}
-
-.security-notice h3 {
-  margin: 0 0 10px;
-  color: #92400e;
-}
-
-.security-notice p {
-  margin: 0 0 15px;
-  color: #78350f;
-  line-height: 1.6;
-}
-
-.security-steps {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  direction: ltr;
-  font-weight: bold;
-  color: #1d4ed8;
-}
-
-.security-steps span:not(.arrow) {
-  background: #fff;
-  border: 1px solid #dbeafe;
-  padding: 7px 13px;
-  border-radius: 7px;
-}
-
-.arrow {
-  color: #64748b;
-}
-
-.download-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  background: white;
-  padding: 25px;
-  border-radius: 16px;
-  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
-  border: 1px solid #e2e8f0;
-  transition: 0.25s;
-}
-
-.download-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
-}
-
-.file-icon {
-  font-size: 42px;
-  background: #eff6ff;
-  padding: 15px;
-  border-radius: 12px;
-}
-
-.file-info {
-  flex: 1;
-}
-
-.file-info h2 {
-  margin: 0 0 8px;
-  font-size: 20px;
-}
-
-.file-info p {
-  margin: 0;
-  color: #64748b;
-}
-
-.download-button {
-  text-decoration: none;
-  background: #2563eb;
-  color: white;
-  padding: 13px 22px;
-  border-radius: 9px;
-  font-weight: bold;
-  white-space: nowrap;
-  transition: 0.2s;
-}
-
-.download-button:hover {
-  background: #1d4ed8;
-  transform: scale(1.04);
-}
-
-.downloads-footer {
-  text-align: center;
-  margin-top: 55px;
-  color: #94a3b8;
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  .downloads {
-    padding: 35px 15px;
-  }
-
-  .download-card {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .download-button {
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-  }
-
-  .security-notice {
-    padding: 16px;
-  }
-
-  .downloads-header h1 {
-    font-size: 28px;
-  }
-}
-</style>
-
-
 <script>
+import PageHero from './base/PageHero.vue'
+import SectionHeading from './base/SectionHeading.vue'
+import HelpBand from './base/HelpBand.vue'
+import BaseIcon from './base/BaseIcon.vue'
+import { taxYear } from '../data/site'
+
 export default {
   name: 'Downloads',
-  data() {
-
-  },
+  components: { PageHero, SectionHeading, HelpBand, BaseIcon },
   created() {
-
+    this.taxYear = taxYear
   }
-  // props: {
-  //   msg: String
-  // }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.downloads {
-  text-align: center;
-  flex-grow: 1;
+.files {
+  padding-block: var(--section-y) 1.5rem;
 }
 
-.explain {
-  padding: 20px;
-}
-
-h1 {
-  margin: 1.5% 0;
-}
-
-p {
-  margin: 1.5% 0;
-}
-
-mark {
-  padding: 0 5px;
-  background-color: rgb(113, 167, 236);
-}
-
-.downloads-container {
-  color: rgb(31, 3, 107);
+article {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  padding: 20px 0;
-  gap: 15px;
-  justify-content: space-around;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
 }
 
-.downloads-container div {
+.file-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 18px;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.0625rem;
+  color: var(--text-body);
+}
+
+.name {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  min-width: 25%;
+  gap: 0.375rem 0.625rem;
+  margin-bottom: 0.375rem;
 }
 
-a {
-  cursor: pointer;
-  border: none;
-  padding: 3px 5px;
-  background-color: rgb(195, 43, 226);
-  color: white;
-  text-decoration: none;
+.name h3 {
+  font-size: 1.5rem;
 }
 
-a:hover {
-  background: linear-gradient(#64a7e6, #e764e7);
+.info .meta {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
 }
 
-img {
-  width: 350px;
-  min-width: 30%;
+.warning {
+  padding-block: 1.5rem 4rem;
 }
 
-@media only screen and (max-width: 450px) {
-  .downloads {
-    font-size: 1rem;
+.box {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-alt);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.text h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.375rem;
+}
+
+.text > p {
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
+  color: var(--text-body);
+}
+
+.messages {
+  --col: 18.75rem;
+  gap: 1rem;
+}
+
+.message {
+  padding: 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.message h3 {
+  margin-bottom: 0.625rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.key-path {
+  font-size: 1.0625rem;
+}
+
+/* באנגלית המסלול נקרא משמאל לימין, אבל מיושר לימין כמו שאר העמוד */
+.key-path[dir='ltr'] {
+  justify-content: flex-end;
+}
+
+@media (max-width: 1023px) {
+  article .btn {
+    width: 100%;
   }
 
-  .downloads-container div {
-    width: 70%;
+  .messages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .files {
+    padding-bottom: 1rem;
   }
 
-  h1 {
-    font-size: 1.5rem;
+  article,
+  .box {
+    gap: 1.125rem;
+    padding: 1.25rem;
+  }
+
+  .file-icon {
+    align-self: flex-start;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 14px;
+  }
+
+  .name h3 {
+    font-size: 1.3125rem;
+  }
+
+  .warning {
+    padding-block: 1rem 3rem;
+  }
+
+  .box {
+    flex-direction: column;
+  }
+
+  .text h2 {
+    font-size: 1.25rem;
+  }
+
+  .key-path {
+    font-size: 0.9375rem;
   }
 }
 </style>

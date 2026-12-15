@@ -1,328 +1,252 @@
 <template>
-  <div class="contact">
-    <div class="box">
-      <div class="flex-column contact-details">
-
-        <div class="letter-container">
-          <div class="letter">
-            <p>טלפון</p>
-            <p>03-5595936</p>
-            <p>03-5590294</p>
-          </div>
-          <img class="phone" src="../assets/svg/phone.svg" alt="My Happy SVG" />
-        </div>
-
-
-        <!-- <div class="center">
-
-
-          <img src="../assets/png/contact.png" alt="contact">
-        </div> -->
-
+  <section id="contact" class="section section--alt" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="details">
+        <SectionHeading id="contact-title" lead="הדגמה, הצעת מחיר או תמיכה למשתמשים קיימים.">נדבר?</SectionHeading>
+        <ul>
+          <li v-for="phone in phones" :key="phone.href">
+            <a :href="phone.href"><bdi dir="ltr" class="nowrap">{{ phone.display }}</bdi></a>
+          </li>
+        </ul>
       </div>
-      <form @submit="sendEmail">
-        <div class="container flex-column">
-          <h2>יצירת קשר</h2>
-          <input type="text" name="firstName" id="firstName" placeholder="שם פרטי" v-model="firstName">
-          <input type="text" name="lastName" id="lastName" placeholder="שם משפחה" v-model="lastName">
-          <input type="email" name="email" id="email" placeholder="אימייל" v-model="email">
-          <input type="text" name="phone" id="phone" placeholder="טלפון" v-model="phone">
-          <textarea name="message" id="message" cols="30" rows="10" placeholder="הודעה" v-model="message"></textarea>
-          <button>שלח</button>
+
+      <form ref="form" novalidate @submit.prevent="sendEmail">
+        <div v-for="field in fields" :key="field.name" class="field" :class="{ wide: field.wide }">
+          <label :for="'contact-' + field.name">
+            {{ field.label }} <span v-if="field.optional" class="optional">(לא חובה)</span>
+          </label>
+          <component :is="field.multiline ? 'textarea' : 'input'" :id="'contact-' + field.name" :name="field.name"
+            :value="values[field.name]" :type="field.type" :autocomplete="field.autocomplete"
+            :rows="field.multiline ? 3 : null" :maxlength="field.max" :dir="field.dir" :required="!field.optional"
+            :aria-invalid="errors[field.name] ? 'true' : null"
+            :aria-describedby="errors[field.name] ? 'contact-' + field.name + '-error' : null"
+            @input="update(field.name, $event.target.value)" />
+          <p v-if="errors[field.name]" :id="'contact-' + field.name + '-error'" class="error">
+            <BaseIcon name="warning" :size="18" :stroke="2" />{{ errors[field.name] }}
+          </p>
         </div>
 
+        <!-- תבנית המייל ב-EmailJS מצפה גם לשם משפחה. השם המלא נשלח ב-firstName -->
+        <input type="hidden" name="lastName" value="">
+
+        <div class="submit">
+          <button type="submit" class="btn btn--primary" :aria-disabled="sending">
+            {{ sending ? 'שולח…' : 'שליחה' }}
+          </button>
+
+          <!-- האזור קיים תמיד, גם כשהוא ריק, כדי שקוראי מסך יכריזו על ההודעה שתופיע בו -->
+          <div role="status" class="status" :class="status">
+            <p v-if="status === 'sent'">
+              <BaseIcon name="check" :size="20" :stroke="2.5" />ההודעה נשלחה. נחזור אליכם בהקדם.
+            </p>
+            <p v-else-if="status === 'failed'">
+              <BaseIcon name="warning" :size="20" :stroke="2" />
+              <span>ההודעה לא נשלחה. נסו שוב, או התקשרו אלינו:
+                <a :href="phones[0].href"><bdi dir="ltr" class="nowrap">{{ phones[0].display }}</bdi></a></span>
+            </p>
+          </div>
+        </div>
       </form>
     </div>
-  </div>
+  </section>
 </template>
 
 <script>
-import emailjs from 'emailjs-com';
+import emailjs from 'emailjs-com'
+import SectionHeading from './base/SectionHeading.vue'
+import BaseIcon from './base/BaseIcon.vue'
+import { phones } from '../data/site'
+
+const emptyValues = () => ({ firstName: '', phone: '', email: '', message: '' })
 
 export default {
   name: 'Contact',
-  // props: {
-  //   msg: String
-  // }
+  components: { SectionHeading, BaseIcon },
   data() {
     return {
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      message: ''
+      values: emptyValues(),
+      errors: emptyValues(),
+      sending: false,
+      // '' | 'sent' | 'failed'
+      status: ''
     }
   },
+  created() {
+    this.phones = phones
+    // השמות (name) הם המשתנים בתבנית המייל ב-EmailJS. אין לשנות אותם בלי לעדכן את התבנית
+    this.fields = [
+      { name: 'firstName', label: 'שם מלא', type: 'text', autocomplete: 'name', max: 60 },
+      { name: 'phone', label: 'טלפון', type: 'tel', autocomplete: 'tel', max: 20, dir: 'ltr' },
+      { name: 'email', label: 'אימייל', type: 'email', autocomplete: 'email', max: 100, dir: 'ltr', optional: true, wide: true },
+      { name: 'message', label: 'במה נוכל לעזור?', max: 1000, multiline: true, wide: true }
+    ]
+  },
   methods: {
-    async sendEmail(e) {
-      e.preventDefault();
-      try {
-        // await emailjs.sendForm('service_uvwy2jp', 'template_zpwpnpo', e.target, 'Kbv6svu_53GSgKW4w',{
-        //   from_name: this.firstName +" "+ this.lastName,
-        //   email: this.email,
-        //   phone: this.phone,
-        //   message: this.message
-        // });
-        if (this.formValidation().isValid) {
-          await emailjs.sendForm('service_uvwy2jp', 'template_zpwpnpo', e.target, 'Kbv6svu_53GSgKW4w');
-          alert("ההודעה נשלחה");
-
-          // Reset form field
-          this.firstName = '';
-          this.lastName = '';
-          this.email = '';
-          this.phone = '';
-          this.message = '';
-        }
-
-        else{
-          alert(this.formValidation().errorMessage);
-        }
-
-
-      } catch (error) {
-        alert("התרחשה שגיאה");
-        console.log("error: ", { error })
-      }
-
+    // v-model לא עובד על <component :is> של אלמנט רגיל, ולכן העדכון ידני
+    update(name, value) {
+      this.values[name] = value
+      this.errors[name] = ''
     },
 
-    formValidation() {
+    async sendEmail() {
+      if (this.sending) return
 
-      let formStatus = {
-        isValid: true,
-        errorMessage: ''
-      };
+      this.status = ''
+      if (!this.validate()) return
 
-      if (!this.firstName || !this.lastName || !this.email || !this.phone || !this.message) {
-        formStatus.isValid = false;
-        formStatus.errorMessage= "יש למלא את כל השדות"
+      this.sending = true
+      try {
+        await emailjs.sendForm('service_uvwy2jp', 'template_zpwpnpo', this.$refs.form, 'Kbv6svu_53GSgKW4w')
+        this.values = emptyValues()
+        this.status = 'sent'
+      } catch (error) {
+        console.error('contact form', error)
+        this.status = 'failed'
+      } finally {
+        this.sending = false
+      }
+    },
+
+    // ממלא את errors, ומעביר פוקוס לשדה השגוי הראשון
+    validate() {
+      const [firstName, phone, email, message] = ['firstName', 'phone', 'email', 'message']
+        .map((name) => this.values[name].trim())
+
+      this.errors = {
+        firstName: firstName ? '' : 'נא למלא שם.',
+        phone: !phone
+          ? 'נא למלא מספר טלפון.'
+          : /^[\d\s()+-]{9,}$/.test(phone) ? '' : 'מספר הטלפון לא תקין. לדוגמה: 050-1234567.',
+        email: !email || /^\S+@\S+\.\S+$/.test(email) ? '' : 'כתובת האימייל לא תקינה. לדוגמה: name@example.com.',
+        message: message ? '' : 'נא לכתוב במה נוכל לעזור.'
       }
 
-      else if(this.firstName.length>30 || this.lastName.length>30 | this.email.length>30 || this.phone.length>20 || this.message.length>100 ){
-        formStatus.isValid = false;
-        formStatus.errorMessage= "יותר מדי מלל באחת מתיבות הטקסט"
-      }
-
-      return formStatus;
+      const invalid = this.fields.find((field) => this.errors[field.name])
+      if (invalid) document.getElementById('contact-' + invalid.name).focus()
+      return !invalid
     }
   }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.contact {
-  background-image: url("../assets/jpg/contact.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  /* background: linear-gradient(54deg, rgba(2, 0, 36, 1) 0%, rgba(32, 119, 157, 1) 47%, rgba(0, 212, 255, 1) 100%); */
-  flex-grow: 1;
+.wrap {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  gap: 3rem;
 }
 
-.box {
-  display: flex;
-  margin: 5% 0;
-  padding: 5% 0;
-  width: 72%;
-  min-height: 80%;
-  background: rgba(255, 255, 255, 0.651);
-  border-radius: 5px;
-  box-shadow: 0 2px 20px rgba(2, 0, 36, 0.5);
+.details a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-decoration: none;
 }
-
-
 
 form {
   display: grid;
-  width: 50%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
 }
 
-
-.flex-column {
+.field {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  gap: 0.375rem;
 }
 
-.contact-details {
-  justify-content: space-around;
-  width: 50%;
+.wide,
+.submit {
+  grid-column: 1 / -1;
 }
 
-input {
-  height: 40px;
+label {
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-input[type=text],
-input[type=email],
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+input,
 textarea {
-  background: #dbdbdb;
-  width: 65%;
-  margin: 2% 0;
-  border: none;
-  border-radius: 5px;
-  text-align: center;
-  font: inherit;
-  resize: none;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line-input);
+  border-radius: 8px;
+  background: #fff;
 }
 
-.center {
-  text-align: center;
+/* ספרות וכתובות נכתבות משמאל לימין, אבל מיושרות לימין כמו שאר הטופס */
+input[dir='ltr'] {
+  text-align: right;
 }
 
-h2 {
-  margin: 5% 0;
+textarea {
+  resize: vertical;
 }
 
-button {
-  color: white;
-  padding: 10px 20px;
-  background: #6c327e;
-  border: none;
-  border-radius: 15px;
-  width: 30%;
-  margin: 3% auto;
-  cursor: pointer;
-  transition: all 0.3s;
+[aria-invalid] {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 1px #b3261e;
 }
 
-button:hover {
-  background: #912e78;
-
-}
-
-img {
-  width: 80%;
-}
-
-.letter-container {
+.error,
+.status p {
   display: flex;
-  justify-content: center;
-  /* background-color: green; */
-  position: relative;
-  width: 80%;
-  padding-top: 60%;
-
-  /* 16:9 Aspect Ratio */
-}
-
-.letter {
-  position: absolute;
-  display: flex;
-  justify-content: space-around;
   align-items: center;
-  flex-direction: column;
-  padding: 10% 0;
-  top: 0;
-  width: 70%;
-  height: 67%;
-  background: #2a337e;
-  border-radius: 10px;
-  overflow: hidden;
-  text-align: center;
+  gap: 0.375rem;
 }
 
-.letter::after {
-  content: "";
-  position: absolute;
-  top: -68%;
-  right: 11%;
-  background-color: #23295a;
-  margin: auto;
+.error {
+  color: #b3261e;
+  font-size: 0.9375rem;
+}
+
+.submit .btn {
   width: 100%;
-  height: 100%;
-  z-index: 1;
-  border-radius: 13px;
-  transform: rotate(49deg) skewY(-10deg);
 }
 
-.letter::before {
-  content: "";
-  position: absolute;
-  bottom: -70%;
-  right: -13%;
-  background-color: #23295a;
-  margin: auto;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  border-radius: 15px;
-  transform: rotate(53deg) skewY(-15deg);
+.status p {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
 }
 
-.letter p {
-  position: relative;
-  color: white;
-  font-size: 1.5vw;
-  z-index: 3;
+.sent p {
+  background: #e7f4ec;
+  color: #14532d;
 }
 
-.phone {
-  position: absolute;
-  top: 17%;
-  left: -4%;
-  z-index: 2;
+.failed p {
+  background: #fdecea;
+  color: #8c1d18;
 }
 
+.failed a {
+  color: inherit;
+}
 
-@media only screen and (max-width: 1200px) {
-  .box {
-    width: 82%;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .container {
-    width: 100%;
+@media (max-width: 1023px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 }
 
-@media only screen and (max-width: 900px) {
-
-  form,
-  .contact-details {
-    width: 90%;
-  }
-
-  img {
-    width: 60%;
-
-  }
-
-  .letter p {
-    font-size: 2.5vw;
-  }
-
-  input[type=text],
-  input[type=email],
-  textarea {
-    width: 80%;
-  }
-
-}
-
-@media only screen and (max-width: 450px) {
-
-  .box {
-    width: 100%;
-    margin: 0;
-    border-radius: 0;
-    box-shadow: none;
-
-  }
-
-  input[type=text],
-  input[type=email],
-  textarea {
-    width: 80%;
-  }
-
-  .letter p {
-    font-size: 3vw;
+@media (max-width: 599px) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.25rem;
   }
 }
 </style>
