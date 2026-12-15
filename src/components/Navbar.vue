@@ -130,6 +130,16 @@ nav a[aria-current='page'] {
   display: none;
 }
 
+/* טקסט מוגדל או מרווח מתפריט הנגישות: התפריט יורד שורה במקום לגלוש */
+@media (min-width: 768px) {
+  [data-a11y-large] .wrap,
+  [data-a11y-spacing] .wrap,
+  [data-a11y-large] ul,
+  [data-a11y-spacing] ul {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 767px) {
   .wrap {
     justify-content: flex-start;

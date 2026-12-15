@@ -113,4 +113,8 @@ p {
     transform: none;
   }
 }
+
+[data-a11y-no-motion] li:hover {
+  transform: none;
+}
 </style>

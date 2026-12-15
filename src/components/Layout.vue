@@ -1,6 +1,7 @@
 <template>
   <div class="layout">
     <a class="skip" href="#main" @click.prevent="skipToMain">דילוג לתוכן</a>
+    <AccessibilityMenu />
     <Navbar />
     <main id="main" ref="main" tabindex="-1">
       <router-view />
@@ -10,12 +11,14 @@
 </template>
 
 <script>
+import AccessibilityMenu from './AccessibilityMenu.vue'
 import Navbar from './Navbar.vue'
 import Footer from './Footer.vue'
 
 export default {
   name: 'Layout',
   components: {
+    AccessibilityMenu,
     Navbar,
     Footer
   },

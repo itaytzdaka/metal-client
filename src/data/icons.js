@@ -26,5 +26,8 @@ export default {
   'pause': '<path d="M8 5v14M16 5v14"/>',
   'play': '<path d="M7 4l13 8-13 8z"/>',
   'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  'plus': '<path d="M12 5v14M5 12h14"/>',
+  'minus': '<path d="M5 12h14"/>',
+  'accessibility': '<circle cx="12" cy="4" r="1.75"/><path d="M4 8.5c5 1.7 11 1.7 16 0"/><path d="M9.5 9.6v4.9L7.5 21M14.5 9.6v4.9l2 6.5M9.5 14.5h5"/>',
   'close': '<path d="M6 6l12 12M18 6L6 18"/>',
 };

@@ -90,6 +90,14 @@ h1 {
   gap: 0.75rem;
 }
 
+/* טקסט מוגדל מגיע עד החלק הבהיר של התמונה, ולכן מכהים את כולה */
+@media (min-width: 1024px) {
+  [data-a11y-large] .picture::after,
+  [data-a11y-contrast='high'] .picture::after {
+    background: rgba(10, 18, 48, 0.88);
+  }
+}
+
 /* בטאבלט ובמובייל התמונה עוברת מעל הטקסט */
 @media (max-width: 1023px) {
   .hero {
