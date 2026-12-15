@@ -1,342 +1,466 @@
 <template>
-  <div class="multicat container">
-    <img id="logo" src="../assets/jpg/image001.jpg" alt="">
-    <h1>הנדון: נוהל שידור חשבוניות בהסדר למר"מ</h1>
-    <ol>
-      <li>תוכנת מיטל יוצרת קובץ העובר למר"מ בתקשורת אינטרנט. הקובץ נוצר ישירות למחיצה "חשבוניות יוצאות"</li>
-      <li>לביצוע הפעולה, לחץ על לחצן "קובץ למולטיקט" בנמצא בפינה השמאלית התחתונה במסך הפרמטרים. היעזר בתמונה הבאה:</li>
-      <img src="../assets/jpg/image002.jpg" alt="">
+  <div>
+    <PageHero title='שידור חשבוניות הסדר למר"מ' crumb='מדריך ממשק מר"מ'
+      text='תוכנת מיטל יוצרת קובץ חשבוניות הסדר ומשדרת אותו למר"מ (מולטיקט) בתקשורת אינטרנט. כך עושים את זה, וכך ממלאים את כרטיס העבודה.' />
 
-      <p>מתקבל המסך הבא:</p>
-      <img src="../assets/jpg/image003.jpg" alt="">
+    <JumpNav label="תוכן העמוד" :links="sections" />
 
-      <li>יש לציין חתך תאריכים וללחוץ אישור. אין לשנות רכיבים מתחת לשורת ההגדרות. לאחר אישור הפעולה תבצע התוכנה סריקה של
-        חשבוניות מס העונות לקריטריונים של חשבוניות הסדר, (ראה סעיף 5) , תודיע על כמות החשבוניות שנמצאו, ותציג אותם בחלון
-        הניתן להדפסה.</li>
-      <li>לאחר שיצירת הקובץ הסתיימה, יופיע קובץ עם סיומת "SUP" בתיקיית "חשבוניות יוצאות",לאחר מכן יש לשדר את הקובץ ע"י
-        הפעלת תוכנית "תקשורת למ.ר.מ" . התוכנית מאתרת את הקובץ, משדרת אותו, ומיד תמחוק אותו ממחיצת "חשבוניות יוצאות"</li>
+    <section id="how" class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <SectionHeading id="how-title">איך משדרים – 4 שלבים</SectionHeading>
+        <StepList class="steps"
+          :titles="['יצירת הקובץ ממסך הפרמטרים', 'בחירת חתך תאריכים', 'הקובץ מוכן', 'שידור למר&quot;מ']">
+          <template #step-1>
+            <p>לוחצים על הלחצן "קובץ למולטיקט" בפינה השמאלית התחתונה של מסך הפרמטרים:</p>
+            <ol class="key-path">
+              <li><kbd>תחזוקת מערכת</kbd></li>
+              <li><kbd>פרמטרים</kbd></li>
+              <li><kbd>קובץ למולטיקט</kbd></li>
+            </ol>
+            <figure class="shot">
+              <img src="../assets/jpg/image002.jpg" width="483" height="198" loading="lazy"
+                alt='מסך הפרמטרים. חץ מסמן את הלחצן "קובץ למולטיקט" בפינה השמאלית התחתונה.'>
+              <figcaption>הלחצן "קובץ למולטיקט"</figcaption>
+            </figure>
+          </template>
+          <template #step-2>
+            <p>מציינים חתך תאריכים ולוחצים <kbd>אישור</kbd>. אין לשנות רכיבים מתחת לשורת ההגדרות.</p>
+            <p>התוכנה סורקת את חשבוניות המס שעונות לקריטריונים של חשבוניות הסדר
+              (<AnchorLink target="criteria">ראו למטה</AnchorLink>), מודיעה כמה נמצאו ומציגה אותן בחלון שאפשר להדפיס.</p>
+            <figure class="shot">
+              <img src="../assets/jpg/image003.jpg" width="400" height="313" loading="lazy"
+                alt="חלון יצירת קובץ חיובים למולטיקט: למעלה השדות מתאריך ועד תאריך, מתחתם אזור ההגדרות, ולמטה הלחצנים אישור ויציאה.">
+              <figcaption>חלון חתך התאריכים</figcaption>
+            </figure>
+          </template>
+          <template #step-3>
+            <p>בסיום נוצר קובץ עם הסיומת <bdi class="code" dir="ltr">.SUP</bdi> בתיקייה "חשבוניות יוצאות".</p>
+          </template>
+          <template #step-4>
+            <p>מפעילים את התוכנית "תקשורת למ.ר.מ". היא מאתרת את הקובץ, משדרת אותו, ומוחקת אותו מהתיקייה "חשבוניות
+              יוצאות".</p>
+          </template>
+        </StepList>
+      </div>
+    </section>
 
-      <li>חשבוניות שישודרו הן חשבוניות העונות לתנאים של חשבוניות הסדר. להלן הקריטריונים:
-        <br>- שדה קוד מבטח מכיל ערך (שונה משדה ריק)
-        <br>- שדה מס תביעה מכיל ערך (שונה משדה ריק)
-      </li>
+    <section id="criteria" class="section section--alt" aria-labelledby="criteria-title">
+      <div class="wrap">
+        <SectionHeading id="criteria-title" lead="משודרות רק חשבוניות מס שעונות על שני התנאים:">אילו חשבוניות
+          משודרות?</SectionHeading>
+        <div class="criteria">
+          <ul>
+            <li>
+              <span class="tick">
+                <BaseIcon name="check" :size="20" :stroke="2.5" />
+              </span>
+              <span>השדה <strong>קוד מבטח</strong> מכיל ערך</span>
+            </li>
+            <li>
+              <span class="tick">
+                <BaseIcon name="check" :size="20" :stroke="2.5" />
+              </span>
+              <span>השדה <strong>מס תביעה</strong> מכיל ערך</span>
+            </li>
+          </ul>
+          <figure class="shot">
+            <img src="../assets/jpg/image005.jpg" width="423" height="161" loading="lazy"
+              alt="כותרת כרטיס עבודה: השדה מס הזמנה/תביעה מסומן ומלא, ומתחתיו השדה קוד מבטח עם הערך 5.">
+            <figcaption>שני השדות בכותרת כרטיס העבודה</figcaption>
+          </figure>
+        </div>
+        <div class="note" role="note">
+          <BaseIcon name="warning" :stroke="2" />
+          <div>
+            <p class="note-title">שימו לב</p>
+            <p>כרטיסי עבודה וחשבוניות זיכוי <strong>אינם משודרים</strong> – רק חשבוניות מס. לזיכוי בהסדר מפיקים
+              <strong>חשבונית מס הסדר במינוס</strong>, ולא חשבונית זיכוי.</p>
+            <p>לפני סגירת כרטיס עבודה בהסדר לחשבונית מס, ודאו שהמסמך עומד בתנאים של חשבונית הסדר.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <li>שדה קוד מבטח:
-        <br>- השדה הינו שדה כותרת בכרטיס-עבודה. ומוגדר כשדה טבלאי
-        <br>- בזמן שהסמן מגיע אליו נפתחת טבלת קודי מבטחים. יש לשלוף את חברת הביטוח הנכונה מהטבלה.
-        <br>- לגבי כרטיסי עבודה שאינם בהסדר אין לגעת בשדה זה, יש להשאירו ריק
-        <br>- את טבלת חברות הביטוח ניתן לערוך ולהוסיף רכיבים (חברות עתידיות)
-        <br>- ראה דוגמה
-      </li>
-      <img src="../assets/jpg/image004.jpg" alt="">
+    <section id="fields" class="section" aria-labelledby="fields-title">
+      <div class="wrap">
+        <SectionHeading id="fields-title">מילוי כרטיס העבודה</SectionHeading>
+        <div class="fields">
+          <article class="card">
+            <div class="card-head">
+              <h3>קוד מבטח</h3>
+              <span class="badge">חובה בהסדר</span>
+            </div>
+            <ul class="bullets">
+              <li>שדה כותרת בכרטיס העבודה, המוגדר כשדה טבלאי.</li>
+              <li>כשהסמן מגיע לשדה נפתחת טבלת קודי המבטחים – בוחרים ממנה את חברת הביטוח הנכונה.</li>
+              <li>בכרטיסי עבודה שאינם בהסדר משאירים את השדה ריק.</li>
+              <li>אפשר לערוך את טבלת חברות הביטוח ולהוסיף לה חברות.</li>
+            </ul>
+            <figure class="shot">
+              <img src="../assets/jpg/image004.jpg" width="290" height="238" loading="lazy"
+                alt="טבלת קודי המבטחים פתוחה ליד השדה קוד מבטח בכרטיס העבודה. השורה הפניקס, קוד 5, מסומנת.">
+              <figcaption>דוגמה: השדה קוד מבטח</figcaption>
+            </figure>
+          </article>
 
-      <li>
-        שדה קוד מבטח:
-        <br>- השדה הינו שדה כותרת בכרטיס-עבודה. ומוגדר כשדה טבלאי
-        <br>- בזמן שהסמן מגיע אליו נפתחת טבלת קודי מבטחים. יש לשלוף את חברת הביטוח הנכונה מהטבלה.
-        <br>- לגבי כרטיסי עבודה שאינם בהסדר אין לגעת בשדה זה, יש להשאירו ריק
-        <br>- את טבלת חברות הביטוח ניתן לערוך ולהוסיף רכיבים (חברות עתידיות)
-        <br>- ראה דוגמה
-      </li>
-      <img src="../assets/jpg/image005.jpg" alt="">
+          <div class="stack">
+            <article class="card">
+              <h3>מס תיק שמאי</h3>
+              <ul class="bullets">
+                <li>ברוב המבטחים השדה אינו חובה, אך יש מבטחים שמחייבים אותו.</li>
+                <li>אם ממלאים אותו, יש לשמור על המבנה <bdi class="code nowrap" dir="ltr">NNNNNN-NN-NNN</bdi>.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>מע"מ מסחרי</h3>
+              <ul class="bullets">
+                <li>מקלידים בשקלים את סכום המע"מ ששילם הלקוח.</li>
+                <li>מיועד רק לתיקונים של רכב חברה, כשהחברה משלמת את המע"מ.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>הנחות</h3>
+              <ul class="bullets">
+                <li>רושמים את ההנחה בגוף כרטיס העבודה – לכל שורה ההנחה שלה.</li>
+                <li>אין לתת הנחה כוללת למסמך בעת הסגירה לחשבונית.</li>
+              </ul>
+            </article>
+          </div>
 
-      <li>שדה מס תיק שמאי
-        <br>- כעקרון, שדה זה אינו חובה לרוב המבטחים, אך יש מבטחים המחייבים אותו
-        <br>- אם מקלידים מס תיק שמאי, יש להיות צמודים לכללי מבנה מס התיק כדלקמן: NNNNNN-NN-NNN
-        <br>שדה מע"מ מסחרי
-        <br>- יש להקליד בשדה זה בשקלים את סכום המע"מ ששילם הלקוח
-        <br>- השדה מיועד רק לתיקונים של רכב-חברה, כאשר המע"מ משולם ע"י החברה.
-      </li>
-      <li>לנושא חלפים המסופקים:
-        <br>- <span class="color-red">חובה לציין מס' קטלוגי, חברת הביטוח דורשת זאת!</span> לגבי חלקים מקוריים ותחליפים,
-        לגבי משומשים יש לרשום מק"ט "X" או להשאיר שדה ריק.
-        <br>במידה והחלקים הם:
-        <br>נורות, קליפסים,נוזלים למיניהם, לוחיות רישוי וכדומה אין חובה לרשום מק"ט אבל חשוב לציין סוג חלק במידה ויש הנחה
-        עליו.(במידה ואין יש לסווגו כייצור מקומי).
-        <br>- לכל חלק יש לציין סוג חלק. הטור הינו טור טבלאי, ובזמן כניסה אליו נפתחת אוטומטית טבלה כדלקמן:
-        <br>
-        <img src="../assets/jpg/image006.jpg" alt="">
-        <br>- לגבי הטורים ק.ס (קוד ספק) וספק, יש למלא תוכן רק באחד הטורים. ההנחיות כדלקמן: אם לספק החלק יש קוד ספק במר"מ,
-        יש לרשום את קוד הספק (מספר בן 1-3 ספרות). במידה ולא יש לרשום את שמו בעמודה "ספק".
-        <br>- לגבי הטור ק.ס, ניתן להקליד את קוד ספק החלק ידנית, או להגדיר את הטור כשדה טבלאי, ולהכיל בטבלה את שמות הספקים
-        והקודים שלהם לפי טבלאות המר"מ, ראה דוגמה:
-      </li>
-      <img src="../assets/jpg/image007.jpg" alt="">
-      <h3>להלן טבלת קודי מבטחים לפי המר"מ:</h3>
-      <table>
-        <thead>
-        <th>קוד</th>
-        <th>שם הספק</th>
-        <th>קוד</th>
-        <th>שם הספק</th>
-        </thead>
-        <tr>
-          <td>1</td>
-          <td>צ'מפיון מוטורס – וולקסווגן/אודי</td>
-          <td>21</td>
-          <td>חברת המזרח – רובר/אוסטין</td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>יוניברסל מוטורס – אופל</td>
-          <td>23</td>
-          <td>דלק מוטורס - מזדה</td>
-        </tr>
-        <tr>
-          <td>3</td>
-          <td>ס.מ.ל.ת. – פיאט/אלפא/לנצ'יה</td>
-          <td>24</td>
-          <td>יוניון מוטורס - טויוטה</td>
-        </tr>
-        <tr>
-          <td>4</td>
-          <td>קמור רכב – ב.מ.וו.</td>
-          <td>25</td>
-          <td>צ'מפיון מוטורס - סקודה</td>
-        </tr>
-        <tr>
-          <td>5</td>
-          <td>מאיר חברה למכוניות – וולוו</td>
-          <td>26</td>
-          <td>יוניברסל מוטורס – ג'נרל מוטורס</td>
-        </tr>
-        <tr>
-          <td>7</td>
-          <td>כלמוטור – מיצובישי</td>
-          <td>32</td>
-          <td>מכשירי תנועה - קרייזלר</td>
-        </tr>
-        <tr>
-          <td>8</td>
-          <td>כלמוביל – מרצדס</td>
-          <td>38</td>
-          <td>יוניברסל מוטורס - סאאב</td>
-        </tr>
-        <tr>
-          <td>9</td>
-          <td>יפנאוטו – סובארו</td>
-          <td>43</td>
-          <td>פאסיפיק מוטורס - ניסאן</td>
-        </tr>
-        <tr>
-          <td>10</td>
-          <td>לובינסקי – סיטרואן</td>
-          <td>44</td>
-          <td>יוניברסל מוטורס - איסוזו</td>
-        </tr>
-        <tr>
-          <td>12</td>
-          <td>דלק מוטורס – פורד</td>
-          <td>46</td>
-          <td>טלקאר - דייהו</td>
-        </tr>
-        <tr>
-          <td>14</td>
-          <td>לוביסקי – פיג'ו</td>
-          <td>47</td>
-          <td>כלמוטור - יונדאי</td>
-        </tr>
-        <tr>
-          <td>15</td>
-          <td>קרסו – רנו</td>
-          <td>48</td>
-          <td>ס.מ.ל.ת. - קיה</td>
-        </tr>
-        <tr>
-          <td>16</td>
-          <td>מאיר חברה למכוניות – הונדה</td>
-          <td>64</td>
-          <td>טלקאר – סאניאנג</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
-          <td>91</td>
-          <td>יוניברסל מוטורס – ג'נרל מוטורס-דייהו</td>
-        </tr>
-        <tr>
-          <td>17</td>
-          <td>מכשירי תנועה – סוזוקי</td>
-          <td>127</td>
-          <td>כלמוביל - סקניה</td>
-        </tr>
-        <tr>
-          <td>19</td>
-          <td>צ'מפיון מוטורס – סיאט</td>
-          <td>128</td>
-          <td>תשתית - דאף</td>
-        </tr>
-        <tr>
-          <td>20</td>
-          <td>טלקאר - דייהטסו</td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>150</td>
-          <td>מוטופרטס</td>
-          <td>168</td>
-          <td>טרמופרטס</td>
-        </tr>
-        <tr>
-          <td>151</td>
-          <td>סופר בודי</td>
-          <td>169</td>
-          <td>ברוך ובניו</td>
-        </tr>
-        <tr>
-          <td>152</td>
-          <td>גל אור</td>
-          <td>170</td>
-          <td>כולמוטרייד</td>
-        </tr>
-        <tr>
-          <td>153</td>
-          <td>פינרוס</td>
-          <td>171</td>
-          <td>אוטווורקס</td>
-        </tr>
-        <tr>
-          <td>154</td>
-          <td>דיסקל</td>
-          <td>172</td>
-          <td>WARCO</td>
-        </tr>
-        <tr>
-          <td>155</td>
-          <td>אוטו גלס</td>
-          <td>173</td>
-          <td>גרינוולד</td>
-        </tr>
-        <tr>
-          <td>156</td>
-          <td>קומט פרוגרס</td>
-          <td>174</td>
-          <td>ניפון פרטס</td>
-        </tr>
-        <tr>
-          <td>158</td>
-          <td>ביתן ספרק</td>
-          <td>176</td>
-          <td>בשן רדיאטורים</td>
-        </tr>
-        <tr>
-          <td>159</td>
-          <td>ש.ש. רדיאטורים</td>
-          <td>177</td>
-          <td>א.ט.מ שיווק חלפים</td>
-        </tr>
-        <tr>
-          <td>160</td>
-          <td>אפל אגזוזים</td>
-          <td>178</td>
-          <td>אמביל</td>
-        </tr>
-        <tr>
-          <td>161</td>
-          <td>גרינברג</td>
-          <td>179</td>
-          <td>לורדקול</td>
-        </tr>
-        <tr>
-          <td>163</td>
-          <td>אמסטרדם</td>
-          <td>180</td>
-          <td>מורד חלקי חילוף</td>
-        </tr>
-        <tr>
-          <td>164</td>
-          <td>ח.ד חלפים</td>
-          <td>182</td>
-          <td>סמוך – שיפוץ מנועים</td>
-        </tr>
-        <tr>
-          <td>165</td>
-          <td>ABC  אוטומוטיב</td>
-          <td>194</td>
-          <td>המאגר</td>
-        </tr>
-      </table>
-      <li>לנושא הנחות:</li>
-      - הנחות יש לרשום <b>בגוף כרטיס העבודה.</b> כל שורה וההנחה שלה
-      <br>- אין לתת הנחה כוללת למסמך בעת סגירה לחשבונית
-      <li>לפני סגירת כרטיס עבודה בהסדר לחשבונית מס, וודא שהמסמך עומד בתנאים ובקריטריונים של חשבונית הסדר.</li>
-      <li>שים לב: כרטיס עבודה לא ישודר למערכת מר"מ. כנ"ל לא תשודרנה חשבוניות זיכוי. רק חשבוניות-מס משודרות. לכן לזיכוי
-        בהסדר יש להפיק <b>חשבונית-מס הסדר במינוס</b> ולא חשבונית זיכוי.</li>
-      <li>במידה וישנה תקלה מסוימת, הקובץ אינו נוכח בתיקיית "חשבוניות יוצאות" או כל בעיה אחרת בתקשורת למ.ר.מ, יש ליצור קשר
-        עם מחלקת התמיכה של מ.ר.מ:</li>
-      <p class="color-red"><b>בטלפון- 09-7488666 שלוחות 326,327,328,329,319.</b></p>
-      <p class="color-red">
-        הערה:
+          <article class="card parts">
+            <h3>חלפים</h3>
+            <ul class="bullets">
+              <li>חובה לציין מספר קטלוגי לחלקים מקוריים ותחליפיים – חברת הביטוח דורשת זאת.</li>
+              <li>לחלקים משומשים רושמים מק"ט <bdi class="code">X</bdi> או משאירים את השדה ריק.</li>
+              <li>לנורות, קליפסים, נוזלים, לוחיות רישוי וכדומה אין חובה במק"ט, אבל חשוב לציין סוג חלק אם יש עליו הנחה
+                (אם אין – לסווג כייצור מקומי).</li>
+              <li>לכל חלק מציינים סוג חלק. זהו טור טבלאי, ובכניסה אליו נפתחת טבלה אוטומטית.</li>
+              <li>בטורים ק.ס (קוד ספק) וספק ממלאים רק אחד: אם לספק יש קוד במר"מ רושמים את הקוד (1–3 ספרות), אחרת את שמו
+                בטור "ספק".</li>
+              <li>אפשר להקליד את קוד הספק ידנית, או להגדיר את הטור כשדה טבלאי עם שמות הספקים וקודיהם לפי טבלאות מר"מ.
+              </li>
+            </ul>
+            <div class="part-shots">
+              <figure class="shot">
+                <img src="../assets/jpg/image006.jpg" width="483" height="234" loading="lazy"
+                  alt="טבלת סוגי חלקים: 1 מקורי, 2 מקורי תואם, 3 תואם, 4 משופץ, 5 משומש, 6 ייצור מקומי.">
+                <figcaption>דוגמה: טבלת סוגי חלקים</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="../assets/jpg/image007.jpg" width="399" height="228" loading="lazy"
+                  alt="טבלת ספקי חלפים שנפתחה מהטור ק.ס, עם קוד ושם לכל ספק. הרשימה המלאה מופיעה בטבלת הקודים בהמשך העמוד.">
+                <figcaption>דוגמה: טור קוד ספק</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        לקוחות מ.ר.מ בעלי מולטיקט ושמאית יוכלו לבדוק בעצמם אם נכנסה החשבונית לתיק, כמו כן יוכלו להכניס לכרטיס העבודה חלקים
-        ישירות ממערכת המולטיפרייס של מ.ר.מ.
+    <section id="codes" class="section section--alt" aria-labelledby="codes-title">
+      <div class="wrap">
+        <SectionHeading id="codes-title" lead="הקודים שמשמשים בטור ק.ס (קוד ספק).">טבלת קודים לפי מר"מ</SectionHeading>
+        <div class="tables">
+          <div v-for="table in codeTables" :key="table.id">
+            <h3 :id="table.id">{{ table.title }}</h3>
+            <table :aria-labelledby="table.id">
+              <thead>
+                <tr>
+                  <th scope="col">קוד</th>
+                  <th scope="col">שם</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in table.rows" :key="row.code">
+                  <td>{{ row.code }}</td>
+                  <td>{{ row.name }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        (להסבר איך להתחבר ולקבל את מערכת השמאית יש לפנות למערכת התמיכה של מ.ר.מ)
+    <section id="mrm-support" class="section" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="support">
+          <div>
+            <h2 id="support-title">תקלה בשידור? פנו לתמיכה של מר"מ</h2>
+            <p>אם הקובץ לא מופיע בתיקייה "חשבוניות יוצאות", או שיש בעיה אחרת בתקשורת למר"מ.</p>
+            <p class="small">לקוחות מר"מ עם מולטיקט ושמאית יכולים לבדוק בעצמם אם החשבונית נכנסה לתיק, ולהכניס לכרטיס
+              העבודה חלקים ישירות ממערכת המולטיפרייס. להסבר על החיבור למערכת השמאית – פנו לתמיכה של מר"מ.</p>
+          </div>
+          <div class="support-phone">
+            <a href="tel:097488666" class="btn btn--primary">
+              <BaseIcon name="phone" :size="20" :stroke="2" /><bdi dir="ltr" class="nowrap">09-7488666</bdi>
+            </a>
+            <p class="small">שלוחות 326, 327, 328, 329, 319</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-
-      </p>
-    </ol>
-
+    <HelpBand title="שאלות על התוכנה?" text="לשאלות על תוכנת מיטל – התקשרו אלינו." />
   </div>
 </template>
 
 <script>
+import PageHero from './base/PageHero.vue'
+import JumpNav from './base/JumpNav.vue'
+import AnchorLink from './base/AnchorLink.vue'
+import SectionHeading from './base/SectionHeading.vue'
+import StepList from './base/StepList.vue'
+import HelpBand from './base/HelpBand.vue'
+import BaseIcon from './base/BaseIcon.vue'
+import { importerCodes, partsSupplierCodes } from '../data/mrmCodes'
+
 export default {
   name: 'Multicat',
-  data() {
-
-  },
+  components: { PageHero, JumpNav, AnchorLink, SectionHeading, StepList, HelpBand, BaseIcon },
   created() {
-
+    this.sections = [
+      { id: 'how', title: 'איך משדרים' },
+      { id: 'criteria', title: 'אילו חשבוניות משודרות' },
+      { id: 'fields', title: 'מילוי כרטיס העבודה' },
+      { id: 'codes', title: 'טבלת קודים' },
+      { id: 'mrm-support', title: 'תקלה בשידור' }
+    ]
+    this.codeTables = [
+      { id: 'importers-title', title: 'יבואנים', rows: importerCodes },
+      { id: 'suppliers-title', title: 'ספקי חלפים', rows: partsSupplierCodes }
+    ]
   }
-  // props: {
-  //   msg: String
-  // }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.multicat {
-  /* text-align: center; */
+.steps {
+  max-width: 51rem;
+}
+
+.shot {
+  width: 100%;
+  max-width: 35rem;
+  margin-top: 0.25rem;
+}
+
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.criteria ul {
+  display: grid;
+  gap: 1rem;
+}
+
+.criteria li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 1.125rem;
+}
+
+.criteria .shot {
+  max-width: none;
+  margin-top: 0;
+  background: #fff;
+}
+
+.tick {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: #fff;
+}
+
+.note {
+  display: flex;
+  gap: 1rem;
+  padding: 1.375rem 1.5rem;
+  border: 1px solid var(--line-pink);
+  border-radius: 16px;
+  background: var(--surface-pink);
+  color: var(--text-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.note > svg {
+  margin-top: 0.125rem;
+  color: var(--purple);
+}
+
+.note p + p {
+  margin-top: 0.375rem;
+}
+
+.note-title {
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stack .card {
   flex-grow: 1;
 }
 
-.container {
-  width: 80%;
+.parts {
+  grid-column: 1 / -1;
 }
 
-li {
-  margin: 50px 0 0 0;
+.part-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-p{
-  margin: 50px 0;
+.part-shots .shot {
+  max-width: none;
 }
 
-img {
-  margin: 15px 0;
-  width: 500px;
-  max-width: 100%;
+.tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
 }
 
-.color-red {
-  color: red;
+.tables h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
 }
 
-table,
+table {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #fff;
+  color: var(--text-body);
+}
+
 th,
 td {
-  font-size: 0.7rem;
-  border: 1px solid black;
-  border-collapse: collapse;
-  text-align: center;
-  padding: 10px;
-  margin: 10px 0;
+  padding: 0.5625rem 0.875rem;
+  border-bottom: 1px solid #e4e8f0;
+  text-align: start;
 }
 
-#logo{
-  width: 200px;
+th {
+  background: #e9edf7;
+  color: var(--navy);
+}
+
+th:first-child {
+  width: 22%;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child {
+  color: var(--blue);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.75rem;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: var(--text-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.support h2 {
+  margin-bottom: 0.625rem;
+  font-size: 1.625rem;
+}
+
+.small {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.support-phone {
+  text-align: center;
+}
+
+.support-phone .btn {
+  width: 100%;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 1023px) {
+  .fields,
+  .support {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .support {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .criteria,
+  .part-shots,
+  .tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note {
+    padding: 1.125rem;
+  }
+
+  .support {
+    padding: 1.25rem;
+  }
+
+  .support h2 {
+    font-size: 1.375rem;
+  }
 }
 </style>

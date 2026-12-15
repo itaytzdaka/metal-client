@@ -1,258 +1,208 @@
 <template>
-  <div class="customers">
-    <h3>מעל 500 בתי עסק שעובדים איתנו</h3>
-    <div class="main-scroll">
-      <img src=".././assets/svg/right.svg" class="icon" @click="right()">
-      <div class="cover">
-        <div class="scroll-images">
-          <div class="child" v-for="(customer) in customers"><img class="child-img" :title="customer.title"
-              :src="customer.src" alt="img"></div>
-        </div>
+  <section class="section" aria-labelledby="customers-title">
+    <div class="wrap">
+      <div class="head">
+        <SectionHeading id="customers-title"
+          lead="מוסכי מכונאות, פחחות, חשמל ומיזוג, חלפים, מגרשי רכב, פירוק, השכרה ועוד.">מעל 500 בתי עסק עובדים
+          איתנו</SectionHeading>
+        <button type="button" class="toggle" @click="paused = !paused">
+          <BaseIcon :name="paused ? 'play' : 'pause'" :size="20" :stroke="2.5" />
+          {{ paused ? 'הפעלת התנועה' : 'עצירת התנועה' }}
+        </button>
       </div>
-      <img src=".././assets/svg/left.svg" class="icon" @click="left()">
+
+      <div class="carousel" @pointerenter="hovered = $event.pointerType === 'mouse'" @pointerleave="hovered = false">
+        <!-- אחרי הלקוח האחרון מופיעים עותקים של הלקוחות, כדי שהמעבר חזרה להתחלה לא ייראה -->
+        <ul ref="track" :class="{ jumping }" :style="{ '--index': index }">
+          <li v-for="customer in customers" :key="customer.name">
+            <img :src="customer.src" :alt="customer.name">
+          </li>
+          <li v-for="customer in customers" :key="'copy-' + customer.name" class="copy" aria-hidden="true">
+            <img :src="customer.src" alt="">
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script>
+import SectionHeading from './base/SectionHeading.vue'
+import BaseIcon from './base/BaseIcon.vue'
+import { customers } from '../data/customers'
+
+// כל כמה שניות עוברים לכרטיס הבא
+const SECONDS_PER_CARD = 3
 
 export default {
   name: 'Customers',
+  components: { SectionHeading, BaseIcon },
   data() {
     return {
-      customers: []
+      index: 0,
+      jumping: false,
+      paused: false,
+      hovered: false
     }
   },
-  setup() {
-
-
+  computed: {
+    running() {
+      return !this.paused && !this.hovered
+    }
+  },
+  watch: {
+    running(running) {
+      running ? this.start() : this.stop()
+    }
   },
   created() {
-    this.customers = [
-      {
-        src: require(`../assets/customers/צמיגי תלפיות.jpeg`),
-        title: `צמיגי תלפיות בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/מוסך יעקב.jpg`),
-        title: `מוסך יעקב`,
-      },
-      {
-        src: require(`../assets/customers/מוסך המיישרים.jpg`),
-        title: `מוסך המיישרים-חלווה בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/מוסך איכות.jpg`),
-        title: `מוסך איכות`,
-      },
-      {
-        src: require(`../assets/customers/coinamaticlogo.png`),
-        title: `קוינאמטיק ישראל`,
-      },
-      {
-        src: require(`../assets/customers/עופר שירותי רכב.png`),
-        title: `עופר שירותי רכב`,
-      },
-      {
-        src: require(`../assets/customers/מוסך לירון בעמ.jpg`),
-        title: `מוסך לירון בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/בן-חיון מוסך א.ישראל.jpg`),
-        title: `בן-חיון מוסך א.ישראל בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/אחים שאלתיאל מוסך נאמן בעמ.jpg`),
-        title: `אחים שאלתיאל מוסך נאמן בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/מוסך צמרת רפי אסרף בעמ.jpg`),
-        title: `מוסך צמרת רפי אסרף בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/מוסך המומחה בעמ.jpg`),
-        title: `מוסך המומחה בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/מוסך גליסקור.jpg`),
-        title: `מוסך גליסקור`,
-      },
-      {
-        src: require(`../assets/customers/מוסך רעים בעמ.jpg`),
-        title: `מוסך רעים בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/א.א קרמן פרונט בעמ.png`),
-        title: `א.א קרמן פרונט בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/מוסך שני האומנים ירושלים בעמ.jpg`),
-        title: `מוסך שני האומנים ירושלים בע"מ`,
-      },
-      {
-        src: require(`../assets/customers/און קור מאירי כפיר.jpg`),
-        title: `און קור מאירי כפיר`,
-      },
-      {
-        src: require(`../assets/customers/מושיתו הפחח 1998 בעמ.jpg`),
-        title: `מושיתו הפחח 1998 בע"מ`,
-      },
-    ]
+    this.customers = customers
+  },
+  mounted() {
+    this.start()
+  },
+  beforeUnmount() {
+    this.stop()
   },
   methods: {
-    left() {
-      console.log("left: ", this.$el.querySelector(".scroll-images"));
-      const left = this.$el.querySelector(".scroll-images");
-      left.scrollBy(-250, 0);
+    start() {
+      this.stop()
+      this.timer = setInterval(this.next, SECONDS_PER_CARD * 1000)
     },
-    right() {
-      console.log("right: ", this.$el.querySelector(".scroll-images"));
-      const right = this.$el.querySelector(".scroll-images");
-      right.scrollBy(250, 0);
+    stop() {
+      clearInterval(this.timer)
+    },
+    async next() {
+      if (document.hidden) return
+      // הגענו לעותקים: חוזרים להתחלה בלי אנימציה, ומשם ממשיכים כרגיל
+      if (this.index === customers.length) {
+        this.jumping = true
+        this.index = 0
+        await this.$nextTick()
+        if (!this.$refs.track) return
+        this.$refs.track.getBoundingClientRect() // מחיל את הקפיצה לפני שהאנימציה חוזרת
+        this.jumping = false
+      }
+      this.index++
     }
   }
-  // props: {
-  //   msg: String
-  // }
-
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.customers {
+.section {
+  --h2: 2rem;
+  --per-view: 6;
+  --gap: 1rem;
+  padding-block: calc(var(--section-y) * 0.9);
+}
+
+.head {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: rgb(0, 0, 0);
-  color: rgb(212, 212, 212);
-  padding: 20Px 0;
-}
-
-.container {
-  padding: 3% 0;
-  /* height: 100%;
-  width: 100%; */
-}
-
-h3 {
-  text-align: center;
-  margin: 40px;
-}
-
-.main-scroll {
-  width: 90%;
-  /* height: 100%; */
-  display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
+  gap: 1.5rem;
 }
 
-.cover {
-  position: relative;
-  width: 90%;
-  /* height: 50%; */
-}
-
-.cover::before {
-  position: absolute;
-  content: "";
-  left: 0;
-  top: 0;
-  z-index: 99;
-  height: 100%;
-  width: 150px;
-  background-image: linear-gradient(90deg, black, transparent);
-}
-
-.cover::after {
-  position: absolute;
-  content: "";
-  right: 0;
-  top: 0;
-  z-index: 99;
-  height: 100%;
-  width: 150px;
-  background-image: linear-gradient(-90deg, black, transparent);
-}
-
-.scroll-images {
-  width: 100%;
-  height: auto;
-  display: flex;
-  gap: 30px;
+.toggle {
+  flex: none;
+  display: inline-flex;
   align-items: center;
-  overflow: overlay;
-  position: relative;
-  scroll-behavior: smooth;
-}
-
-.child {
-  min-width: 150px;
-  height: 150px;
-  overflow: hidden;
-}
-
-.scroll-images::-webkit-scrollbar {
-  -webkit-appearance: none;
-}
-
-.child-img {
-  background: white;
-  width: 150px;
-  height: 100%;
-}
-
-.icon {
-  background-color: rgb(47, 57, 99);
-  height: 50px;
-  width: 50px;
-  font-size: 50px;
-  outline: none;
-  border: none;
-  padding: 0 20px;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-bottom: 1.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-blue);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
-@media only screen and (max-width: 700px) {
-  .cover {
-    width: 70%;
+.toggle:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.carousel {
+  overflow: hidden;
+}
+
+/* צעד אחד = רוחב כרטיס ועוד רווח. בעברית הכרטיס הבא נמצא משמאל, ולכן זזים ימינה */
+ul {
+  display: flex;
+  gap: var(--gap);
+  transform: translateX(calc(var(--index) * (100% + var(--gap)) / var(--per-view)));
+  transition: transform 0.6s ease-in-out;
+}
+
+ul.jumping {
+  transition: none;
+}
+
+li {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  aspect-ratio: 1;
+  padding: 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+img {
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    --per-view: 4;
   }
 }
 
-@media only screen and (max-width: 400px) {
-
-  .main-scroll {
-    width: 90%;
-
+@media (max-width: 767px) {
+  .section {
+    --h2: 1.625rem;
+    --per-view: 3;
+    --gap: 0.75rem;
   }
 
-  .icon {
-    padding: 0;
-    height: 25px;
-    width: 25px;
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
   }
 
-  .child {
-    min-width: 100px;
-    height: 100px;
-    overflow: hidden;
+  .toggle {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .section {
+    --per-view: 2;
+  }
+}
+
+/* מי שביקש במערכת ההפעלה פחות תנועה מקבל רשת קבועה עם כל הלוגואים */
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .copy {
+    display: none;
   }
 
-  .child-img {
-    width: 100px;
-    height: 100%;
+  ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: none;
+    transition: none;
   }
-
-  .cover {
-    width: 87%;
-  }
-
-  .cover::before,
-  .cover::after {
-    width: 50px;
-  }
-
 }
 </style>

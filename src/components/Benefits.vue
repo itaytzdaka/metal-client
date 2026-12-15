@@ -1,192 +1,116 @@
 <template>
-  <div class="benefits">
-    <div class="container">
-      <h2>למה מיטל מחשבים?</h2>
-      <transition-group appear @before-enter="beforeEnter" @enter="enter">
-        <div class="benefit" :key="benefit.title" v-for="benefit in benefits">
-          <img v-bind:src="benefit.src" :alt="benefit.title">
-          <h4>{{ benefit.title }}</h4>
-          <p v-html="benefit.text"></p>
-        </div>
-      </transition-group>
-
+  <section class="section on-dark" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <SectionHeading id="benefits-title">למה מיטל מחשבים?</SectionHeading>
+      <ul class="benefits">
+        <li v-for="benefit in benefits" :key="benefit.title">
+          <span class="icon-tile">
+            <BaseIcon :name="benefit.icon" :size="26" />
+          </span>
+          <h3>{{ benefit.title }}</h3>
+          <p>{{ benefit.text }}</p>
+        </li>
+      </ul>
     </div>
-  </div>
+  </section>
 </template>
 
 <script>
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionHeading from './base/SectionHeading.vue'
+import BaseIcon from './base/BaseIcon.vue'
 
 export default {
-
   name: 'Benefits',
-  data() {
-    return {
-      benefits: [],
-    }
-  },
+  components: { SectionHeading, BaseIcon },
   created() {
     this.benefits = [
       {
-        src: require('../assets/svg/Metal-logo.svg'),
-        title: "גמישות",
-        text: `המשתמש יכול להתאים את התוכנה לצרכיו. ניתן לקבוע את פורמט
-            המסמכים, לשנות שדות כותרת , מבנה טורים משתתפים, ניתן לעצב את פורמט ההדפסה
-            לנייר של המסמכים ואת מבנה הדוחות.
-            מערכת פרמטרים חכמה מאפשרת לעצב את מימדי החלונות, ולהגיע לתצוגה עשירה
-            ויזואלית בשלל סגנונות גוונים וגופנים.`
+        icon: 'box',
+        title: 'הכל כלול',
+        text: 'חבילה שלמה עם הנהלת חשבונות מובנית – לא מודולים שנקנים בנפרד.'
       },
       {
-        src: require('../assets/svg/Metal-logo.svg'),
-        title: "הכל כלול",
-        text: `תוכנות מיטל נמכרות בחבילה שלמה המכילה פתרונות כוללים להתנהלות העסקית, כולל מערכת הנהלת חשבונות,
-            ואינן בנויות ממודלים כאלה ואחרים.`
+        icon: 'sliders',
+        title: 'גמישות מלאה',
+        text: 'עיצוב מסמכים, דוחות, הדפסה ומסכים לפי הצרכים של העסק.'
       },
       {
-        src: require('../assets/svg/Metal-logo.svg'),
-        title: "נוחות בעבודה",
-        text: `לחצני עכבר ידידותיים, חלונות חיפוש ועזרה לאיתור מידע דרוש, מסכים מעוצבים נוחים
-            לצפייה הניתנים להגדרה, ריכוזיות מידע למסך הנוכחי.`
+        icon: 'send',
+        title: 'ממשק למר"מ',
+        text: 'שידור חשבוניות הסדר לחברות ביטוח בפורמט מר"מ, ישירות מהתוכנה.'
       },
       {
-        src: require('../assets/svg/Metal-logo.svg'),
-        title: "קישוריות",
-        text: `לתוכנות הנהלת חשבונות נפוצות בשוק, למוצרי Microsoft Office ולמוצרים נוספים
-            של מערכת הפעלה חלונות המותקנים במחשב.`
+        icon: 'link',
+        title: 'קישוריות',
+        text: 'ייצוא ל-Excel ו-Word, ולתוכנות הנהלת חשבונות כמו חשבשבת ופיננסית.'
       },
       {
-        src: require('../assets/svg/Metal-logo.svg'),
-        title: "תמיכה",
-        text: `בכל סוגי המדפסות בשוק
-            בכל מערכות ההפעלה חלונות למעט חלונות 95.`
+        icon: 'search',
+        title: 'נוחות בעבודה',
+        text: 'חלונות חיפוש מהירים, חיפוש פונטי ולחיצה כפולה לכל אסמכתא.'
       },
       {
-        src: require('../assets/svg/Metal-logo.svg'),
-        title: "קישוריות למולטיקט",
-        text: `תמיכה ביצירת קובץ ממשק לחשבוניות הסדר חברות ביטוח
-            לפי פורמט מ.ר.מ. <a href="/multicat">ראה קובץ הנחיות ליצירת הממשק</a>`
-      },
-      {
-        src: require('../assets/svg/Metal-logo.svg'),
-        title: "דרישות מינימום",
-        text: `פנטיום 3 400 MHZ ומעלה, זכרון מינימום 128 על גבי לוח האם.`
+        icon: 'headset',
+        title: 'תמיכה אישית',
+        text: 'צוות שמכיר את התוכנה ואת העסק שלכם – בטלפון, בלי מוקד.'
       }
-      ];
-  },
-  setup() {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const beforeEnter = (el) => {
-      el.style.transform = 'translateX(5%)';
-      el.style.opacity = 0;
-    };
-
-    const enter = (el) => {
-
-      gsap.to(el, {
-        scrollTrigger: {
-          trigger: el,
-          start: "center 90%",
-          //markers: true,
-        },
-        duration: 1,
-        x: 0,
-        opacity: 1,
-        delay: 0.3
-      });
-    };
-
-    return { beforeEnter, enter }
-  },
-  // props: {
-  //   msg: String
-  // }
+    ]
+  }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .benefits {
-  padding: 3% 0;
-  color: #ffffff;
-  background: linear-gradient(180deg, rgb(71, 71, 71) 0%, rgba(0, 0, 0, 0.98) 100%);
-
-  /* text-align: center; */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.benefit {
+li {
   display: flex;
-  margin: 7% 0;
-  /* width: 70%; */
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.75rem;
+  border: 1px solid var(--navy-line);
+  border-radius: 16px;
+  background: var(--navy-card);
+  transition: transform 0.18s ease-out, border-color 0.18s ease-out;
 }
 
-h2 {
-  margin: 3% 0;
+li:hover {
+  transform: translateY(-4px);
+  border-color: var(--periwinkle);
 }
 
-h4{
-  width: 200px;
-  padding: 0 20px;
-  text-align: center;
-  /* margin: auto; */
+h3 {
+  font-size: 1.3125rem;
 }
 
 p {
-  padding: 0 3%;
-  flex-grow: 1;
+  font-size: 1.0625rem;
+  color: var(--on-dark-muted);
 }
 
-a {
-  margin: 3% 0;
-  color: inherit;
-}
-
-img {
-  height: 105px;
-  /* height: 150px; */
-  width: 150px;
-  transform: translateY(-50%);
-}
-
-/* .benefit-enter-from {
-  opacity: 0;
-  transform: translate(-50px, 0);
-}
-
-.benefit-enter-to {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-
-.benefit-enter-active {
-  transition: all 2s ease;
-} */
-
-@media only screen and (max-width: 1200px) {
-  img{
-    transform: translateY(0);
-  }
-
-  p{
-    padding: 3% 3%;
-  }
-  .benefit {
-    flex-direction: column;
-    width: 90%;
+@media (max-width: 1023px) {
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media only screen and (max-width: 900px) {
-  .benefit {
-    flex-direction: column;
+@media (max-width: 767px) {
+  .benefits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  li {
+    gap: 0.75rem;
+    padding: 1.375rem;
   }
 }
 
-@media only screen and (max-width: 450px) {
-  .benefit {
-    place-items: center;
-    margin: 15% auto;
+@media (prefers-reduced-motion: reduce) {
+  li:hover {
+    transform: none;
   }
 }
 </style>

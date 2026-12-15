@@ -1,0 +1,409 @@
+/* מערכת העיצוב של האתר.
+   נקודות שבירה: מובייל עד 767px, טאבלט 768–1023px, דסקטופ מ-1024px. */
+
+:root {
+  --blue: #3a57a3;
+  --purple: #93407f;
+  --magenta: #b2519c;
+  --navy: #1e2a52;
+  --navy-deep: #161f3f;
+  --navy-card: #26346a;
+  --navy-line: #3a4a85;
+  --periwinkle: #7d93d6;
+  --pink: #e9a6da;
+
+  --text: #1b2430;
+  --text-body: #36404d;
+  --text-muted: #4a5565;
+  --on-dark: #e4e8f5;
+  --on-dark-muted: #d7def0;
+
+  --surface: #fff;
+  --surface-alt: #f2f4fa;
+  --surface-pink: #f5eaf3;
+  --line: #dde3ea;
+  --line-blue: #c7cfe6;
+  --line-pink: #e6cfe1;
+  --line-input: #8592a3;
+
+  --gradient: linear-gradient(135deg, var(--blue), var(--purple));
+  --shadow: 0 12px 32px rgba(30, 42, 82, 0.08);
+  --focus: #1d6fd6;
+
+  --gutter: 1.5rem;
+  --section-y: 3.5rem;
+  --h2: 2rem;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --gutter: 2rem;
+    --section-y: 3rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 1rem;
+    --section-y: 2.25rem;
+    --h2: 1.625rem;
+  }
+}
+
+/* ---------- בסיס ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Heebo Variable', Heebo, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+h1,
+h2 {
+  font-weight: 800;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:hover {
+  color: var(--purple);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* הכחול של מסגרת הפוקוס לא מספיק בולט על רקע כהה */
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+/* יעדים שמקבלים פוקוס מהקוד בלבד (מעבר עמוד, קפיצה למקטע) */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+[id] {
+  scroll-margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- פריסה ---------- */
+
+.wrap {
+  max-width: calc(75rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--alt {
+  background: var(--surface-alt);
+}
+
+.on-dark {
+  background: var(--navy);
+  color: #fff;
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3 {
+  color: #fff;
+}
+
+/* רשת כרטיסים: מספר הטורים נקבע לפי הרוחב הפנוי */
+.grid {
+  --col: 21.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--col), 100%), 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    --col: 20rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- רכיבים ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.875rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease-out, color 0.18s ease-out;
+}
+
+.btn--primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--purple);
+  color: #fff;
+}
+
+.btn--light {
+  background: #fff;
+  color: var(--navy);
+}
+
+.btn--light:hover {
+  background: var(--on-dark-muted);
+  color: var(--navy);
+}
+
+.btn--outline {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn--outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.625rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.card h3 {
+  font-size: 1.3125rem;
+}
+
+.bullets {
+  color: var(--text-body);
+  line-height: 1.7;
+}
+
+.bullets li {
+  position: relative;
+  padding-inline-start: 1.125rem;
+}
+
+.bullets li + li {
+  margin-top: 0.5rem;
+}
+
+.bullets li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.65em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--magenta);
+}
+
+/* ריבוע מדורג עם אייקון לבן */
+.icon-tile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 14px;
+  background: var(--gradient);
+  color: #fff;
+}
+
+.icon-tile--sm {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+}
+
+.icon-tile--light {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line-blue);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue);
+}
+
+.badge {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-pink);
+  color: var(--purple);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* מסלול לחיצות: כפתור ← כפתור */
+.key-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key-path li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key-path li + li::before {
+  content: '←';
+  content: '←' / '';
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.key-path[dir='ltr'] li + li::before {
+  content: '→';
+  content: '→' / '';
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.2rem 0.625rem;
+  border: 1px solid var(--line-blue);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--navy);
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.code {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--line-blue);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--navy);
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 700;
+}
+
+/* צילום מסך מהתוכנה */
+.shot {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-alt);
+}
+
+.shot img {
+  margin-inline: auto;
+  border-radius: 4px;
+}
+
+.shot figcaption {
+  margin-top: 0.625rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 1.25rem;
+  }
+}

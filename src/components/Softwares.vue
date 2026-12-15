@@ -1,166 +1,84 @@
 <template>
-  <div class="softwares">
-    <h2>התוכנות שלנו</h2>
-    <div class="container">
-      <transition-group appear @before-enter="beforeEnter" @enter="enter">
-        <div class="software" :key="software.title" v-for="(software, index) in softwares" :data-index="index">
-          <img v-bind:src="software.src" :alt="software.title">
-          <h4>{{ software.title }}</h4>
-          <p>{{ software.text }}</p>
-          <router-link :to="software.url">מידע נוסף</router-link>
-        </div>
-      </transition-group>
+  <section id="products" class="section" aria-labelledby="products-title">
+    <div class="wrap">
+      <SectionHeading id="products-title" lead="בחרו את התוכנה שמתאימה לסוג העסק שלכם.">התוכנות שלנו</SectionHeading>
+      <div class="products">
+        <article v-for="product in products" :key="product.id">
+          <img :src="product.image" alt="" :style="{ objectPosition: product.imagePosition }">
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.summary }}</p>
+          <router-link :to="product.path">למידע על {{ product.title }} ←</router-link>
+        </article>
+      </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script>
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
+import SectionHeading from './base/SectionHeading.vue'
+import { products } from '../data/products'
 
 export default {
   name: 'Softwares',
-  data() {
-    return {
-      softwares: []
-    }
-  },
-  setup() {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const beforeEnter = (el) => {
-      el.style.opacity = 0;
-      el.style.transform = 'translateY(100px)';
-    };
-
-    const enter = (el) => {
-
-      gsap.to(el, {
-        scrollTrigger: {
-          trigger: el,
-          start: "5% 100%",
-          // markers: true,
-        },
-        duration: 1,
-        y: 0,
-        opacity: 1,
-        delay: el.dataset.index * 0.3
-      });
-    };
-
-    return { beforeEnter, enter }
-  },
+  components: { SectionHeading },
   created() {
-    this.softwares = [
-      {
-        src: require('../assets/jpg/business.jpg'),
-        title: "מיטל Netz",
-        text: `תוכנת מדף עיסקית בסביבת חלונות,\n
-        כוללת הנהלת חשבונות.`,
-        url: "/netz"
-      },
-      {
-        src: require('../assets/jpg/garage.jpg'),
-        title: "מיטל למוסכים",
-        text: `תוכנת ניהול מוסך\n
-          מכילה את כל הפתרונות לניהול המוסך.`,
-        url: "/metal"
-      },
-      {
-        src: require('../assets/jpg/rent.jpg'),
-        title: "מיטל Rent",
-        text: `תוכנה לחברות השכרה.\n
-          חוזי השכרה על בסיס קצר או ליסינג ארוך טווח.`,
-        url: "/rent"
-      },
-      {
-        src: require('../assets/jpg/by cars.jpg'),
-        title: "מיטל טרייד",
-        text: `תוכנה למגרשי רכב.\n
-        ניהול קניה ומכירת רכבים.`,
-        url: "/motors"
-      }
-
-    ]
-  },
-  // props: {
-  //   msg: String
-  // }
+    this.products = products
+  }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.softwares {
-  padding: 5% 0;
-  text-align: center;
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.software {
+article {
   display: flex;
   flex-direction: column;
-  place-items: center;
-  margin: 1% 0;
-  flex-basis: 50%;
-}
-
-.container {
-  width: 90%;
-  display: flex;
-  flex-wrap: wrap;
-  /* justify-content: space-around; */
-}
-
-p {
-  padding: 5% 3%;
-  flex-grow: 1;
-}
-
-
-a {
-  cursor: pointer;
-  border: none;
-  padding: 3px 5px;
-  background-color: rgb(195, 43, 226);
-  color: white;
-  text-decoration: none;
-}
-
-a:hover {
-  background: linear-gradient(#64a7e6, #e764e7);
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
 img {
-  height: 300px;
-  width: 500px;
-  margin: 5% 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-img:hover {
-  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+h3 {
+  font-size: 1.375rem;
 }
 
-@media only screen and (max-width: 1200px) {
-  .container {
-    flex-direction: column;
-    margin: 0;
-    width: 100%;
-    /* justify-content: space-around; */
-  }
+p {
+  flex-grow: 1;
+  color: var(--text-body);
+}
 
-  img{
-    width: 100%;
+a {
+  padding-block: 0.625rem;
+  margin-block: -0.375rem -0.625rem;
+  color: var(--purple);
+  font-weight: 700;
+}
+
+a:hover {
+  color: var(--blue);
+}
+
+@media (max-width: 1023px) {
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media only screen and (max-width: 900px) {
-  .softwares {
-    padding: 10% 0;
-  }
-
-  .software {
-    margin: 10% 0;
+@media (max-width: 599px) {
+  .products {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

@@ -1,38 +1,49 @@
 <template>
   <div class="home">
-    <Header/>
-    <Details/>
+    <Header />
     <Softwares />
     <Benefits />
-    <Customers/>
+    <Customers />
+    <Contact />
   </div>
 </template>
 
 <script>
-import Header from './Header.vue';
-import Details from './Details.vue';
-import Softwares from './Softwares.vue';
-import Benefits from './Benefits.vue';
-import Customers from './Customers.vue';
+import Header from './Header.vue'
+import Softwares from './Softwares.vue'
+import Benefits from './Benefits.vue'
+import Customers from './Customers.vue'
+import Contact from './Contact.vue'
 
 export default {
   name: 'Home',
   components: {
     Header,
-    Details,
     Softwares,
     Benefits,
-    Customers
-},
-  methods: {
-
+    Customers,
+    Contact
   }
-  // props: {
-  //   msg: String
-  // }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
+/* בדף הבית המקטעים מרווחים יותר והכותרות גדולות יותר מבשאר העמודים */
+.home {
+  --section-y: 5rem;
+  --h2: 2.375rem;
+}
+
+@media (max-width: 1023px) {
+  .home {
+    --section-y: 4rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .home {
+    --section-y: 3rem;
+    --h2: 1.75rem;
+  }
+}
 </style>

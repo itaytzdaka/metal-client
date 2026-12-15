@@ -1,113 +1,278 @@
 <template>
-  <div class="end-year">
-    <div class="explain">
-      <h1>שינוי פרמטר שנת מס</h1>
-      <p><mark>שימו לב לשינוי פרמטר שנת מס</mark></p>
-      <p>את הפעולה יש לבצע ב- 01/01/2027 בבוקר או בסוף יום -31/12/2026.</p>
-      <p>מהתפריט הראשי לוחצים <b>תחזוקת מערכת</b>-----><br><b>פרמטרים</b>----> לוחצים <b>כללי</b> בפינה השמאלית העליונה
-      </p>
-      
-      <p>יש לשנות את <mark>פרמטר שנת מס</mark> ל- <b>2027</b></p>
-      <p> יש לוודא שחתך תאריכים חוקיים לפחות עד 31/12/2027</p>
-      <p>לסיום הפעולה יש ללחוץ <mark>אישור</mark> <b>למטה בצד ימין</b></p>
-      
-      <img src="../assets/jpg/2027.jpg" alt="">
+  <div>
+    <PageHero :title="'מעבר לשנת המס ' + taxYear" text="הוראות לעדכון פרמטר שנת המס בתוכנת מיטל." crumb="סוף שנה" />
 
-  
+    <section class="wrap when" aria-labelledby="when-title">
+      <SectionHeading id="when-title">מתי מבצעים?</SectionHeading>
+      <div class="dates">
+        <div class="date">
+          <span class="icon-tile">
+            <BaseIcon name="calendar-night" :size="26" />
+          </span>
+          <p><span class="label">בסוף יום העבודה</span><span class="day">31/12/{{ taxYear - 1 }}</span></p>
+        </div>
+        <p class="or">או</p>
+        <div class="date">
+          <span class="icon-tile">
+            <BaseIcon name="calendar-day" :size="26" />
+          </span>
+          <p><span class="label">בבוקר</span><span class="day">01/01/{{ taxYear }}</span></p>
+        </div>
+      </div>
+    </section>
 
-      <p>בהצלחה, ובברכת שנה מוצלחת. <mark>ממיטל מחשבים</mark>.</p>
-    </div>
+    <section class="wrap how" aria-labelledby="how-title">
+      <SectionHeading id="how-title">איך מעדכנים – 4 שלבים</SectionHeading>
+      <div class="columns">
+        <StepList :titles="['פתיחת מסך הפרמטרים', 'עדכון שנת המס', 'בדיקת חתך התאריכים', 'שמירה']">
+          <template #step-1>
+            <p>מהתפריט הראשי:</p>
+            <ol class="key-path">
+              <li><kbd>תחזוקת מערכת</kbd></li>
+              <li><kbd>פרמטרים</kbd></li>
+              <li><kbd>כללי</kbd></li>
+            </ol>
+            <p>הלחצן "כללי" נמצא בפינה השמאלית העליונה של המסך.</p>
+          </template>
+          <template #step-2>
+            <p>משנים את <strong>פרמטר שנת מס</strong> ל-<strong class="year">{{ taxYear }}</strong>.</p>
+          </template>
+          <template #step-3>
+            <p>מוודאים שחתך התאריכים החוקיים הוא לפחות עד <strong>31/12/{{ taxYear }}</strong>.</p>
+          </template>
+          <template #step-4>
+            <p>לוחצים <kbd>אישור</kbd> למטה בצד ימין – וזהו.</p>
+          </template>
+        </StepList>
+
+        <div class="aside">
+          <figure class="shot">
+            <img :src="screenshot" width="393" height="276"
+              :alt="'מסך הפרמטרים, לשונית כללי. חיצים מסמנים את הלשונית כללי, את השדה שנת מס עם הערך ' + taxYear + ', ואת השדה עד תאריך עם הערך 31/12/' + taxYear + '.'">
+            <figcaption>מסך הפרמטרים: השדות שיש לעדכן</figcaption>
+          </figure>
+          <div class="file">
+            <span class="icon-tile icon-tile--light">
+              <BaseIcon name="download" :size="20" :stroke="2" />
+            </span>
+            <div>
+              <p class="file-name">תוכנית סוף שנה {{ taxYear }}</p>
+              <p class="meta">קובץ ZIP · <router-link to="/form14.htm">לעמוד ההורדות ←</router-link></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wishes">
+        <p class="wish">בהצלחה, ובברכת שנה מוצלחת.</p>
+        <p class="from">צוות מיטל מחשבים</p>
+      </div>
+    </section>
+
+    <HelpBand title="צריכים עזרה בעדכון?" text="התקשרו אלינו ונעבור על זה יחד." />
   </div>
 </template>
 
 <script>
+import PageHero from './base/PageHero.vue'
+import SectionHeading from './base/SectionHeading.vue'
+import StepList from './base/StepList.vue'
+import HelpBand from './base/HelpBand.vue'
+import BaseIcon from './base/BaseIcon.vue'
+import { taxYear } from '../data/site'
+
 export default {
   name: 'EndYear',
-  data() {
-
-  },
+  components: { PageHero, SectionHeading, StepList, HelpBand, BaseIcon },
   created() {
-
+    this.taxYear = taxYear
+    this.screenshot = require('../assets/jpg/2027.jpg')
   }
-  // props: {
-  //   msg: String
-  // }
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-.end-year {
-  font-size: large;
-  text-align: center;
-  flex-grow: 1;
+.when {
+  padding-block: var(--section-y) 1.5rem;
 }
 
-.explain {
-  padding: 20px;
-}
-
-h1 {
-  text-decoration: underline;
-  margin: 1.5% 0;
-}
-
-p {
-  margin: 1% 0;
-}
-
-mark {
-  padding: 0 5px;
-  background-color: rgb(113, 167, 236);
-}
-
-.downloads-container {
-  color: white;
+.dates {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px 0;
-  gap: 15px;
-  justify-content: space-around;
-  background-color: rgb(49, 85, 133);
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.downloads-container div {
+.date {
+  flex: 1 1 17.5rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-width: 25%;
+  gap: 1.125rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
 }
 
-a {
-  cursor: pointer;
-  border: none;
-  padding: 3px 5px;
-  background-color: rgb(195, 43, 226);
-  color: white;
-  text-decoration: none;
+.label,
+.day {
+  display: block;
 }
 
-a:hover {
-  background: linear-gradient(#64a7e6, #e764e7);
+.label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--purple);
 }
 
-img {
-  width: 350px;
-  min-width: 30%;
+.day {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--navy);
 }
 
-@media only screen and (max-width: 450px) {
-  .end-year {
-    font-size: 1rem;
+.or {
+  flex: none;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.how {
+  padding-block: 2.5rem 4rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.columns strong {
+  color: var(--navy);
+}
+
+.columns .year {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface-pink);
+  color: var(--purple);
+}
+
+.aside {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.375rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.file-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.meta {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.wishes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 3rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--line-pink);
+  border-radius: 16px;
+  background: var(--surface-pink);
+}
+
+.wish {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.from {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+@media (max-width: 1023px) {
+  .how {
+    padding-block: 2rem 3.5rem;
   }
 
-  .end-year-container div {
-    width: 70%;
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
 
-  h1 {
+  .wishes {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .when {
+    padding-bottom: 1rem;
+  }
+
+  .dates {
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .date {
+    flex-basis: auto;
+    gap: 1rem;
+    padding: 1.125rem;
+  }
+
+  .day {
     font-size: 1.5rem;
+  }
+
+  .or {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .how {
+    padding-block: 1.75rem 3rem;
+  }
+
+  .columns {
+    gap: 2rem;
+  }
+
+  .wishes {
+    margin-top: 2rem;
+    padding: 1.25rem;
+  }
+
+  .wish {
+    font-size: 1.1875rem;
   }
 }
 </style>
