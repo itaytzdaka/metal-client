@@ -51,12 +51,6 @@
               :alt="'מסך הפרמטרים, לשונית כללי. חיצים מסמנים את הלשונית כללי, את השדה שנת מס עם הערך ' + taxYear + ', ואת השדה עד תאריך עם הערך 31/12/' + taxYear + '.'">
             <figcaption>מסך הפרמטרים: השדות שיש לעדכן</figcaption>
           </figure>
-          <div class="file">
-            <span class="icon-tile icon-tile--light">
-              <BaseIcon name="download" :size="20" :stroke="2" />
-            </span>
-            
-          </div>
         </div>
       </div>
 
@@ -169,26 +163,6 @@ export default {
 .aside {
   display: grid;
   gap: 1.25rem;
-}
-
-.file {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.375rem;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
-
-.file-name {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.meta {
-  font-size: 0.9375rem;
-  color: var(--text-muted);
 }
 
 .wishes {
