@@ -11,15 +11,16 @@
         </button>
       </div>
 
-      <div class="carousel" :class="{ paused }">
-        <!-- שתי רשימות זהות ברצף: כשהראשונה יוצאת מהמסך השנייה תופסת את מקומה, והלולאה נראית רציפה -->
-        <div class="track" :style="{ animationDuration: customers.length * 3 + 's' }">
-          <ul v-for="copy in 2" :key="copy" :aria-hidden="copy === 2 ? 'true' : null">
-            <li v-for="customer in customers" :key="customer.name">
-              <img :src="customer.src" :alt="copy === 1 ? customer.name : ''">
-            </li>
-          </ul>
-        </div>
+      <div class="carousel" @pointerenter="hovered = $event.pointerType === 'mouse'" @pointerleave="hovered = false">
+        <!-- אחרי הלקוח האחרון מופיעים עותקים של הלקוחות, כדי שהמעבר חזרה להתחלה לא ייראה -->
+        <ul ref="track" :class="{ jumping }" :style="{ '--index': index }">
+          <li v-for="customer in customers" :key="customer.name">
+            <img :src="customer.src" :alt="customer.name">
+          </li>
+          <li v-for="customer in customers" :key="'copy-' + customer.name" class="copy" aria-hidden="true">
+            <img :src="customer.src" alt="">
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -30,16 +31,60 @@ import SectionHeading from './base/SectionHeading.vue'
 import BaseIcon from './base/BaseIcon.vue'
 import { customers } from '../data/customers'
 
+// כל כמה שניות עוברים לכרטיס הבא
+const SECONDS_PER_CARD = 3
+
 export default {
   name: 'Customers',
   components: { SectionHeading, BaseIcon },
   data() {
     return {
-      paused: false
+      index: 0,
+      jumping: false,
+      paused: false,
+      hovered: false
+    }
+  },
+  computed: {
+    running() {
+      return !this.paused && !this.hovered
+    }
+  },
+  watch: {
+    running(running) {
+      running ? this.start() : this.stop()
     }
   },
   created() {
     this.customers = customers
+  },
+  mounted() {
+    this.start()
+  },
+  beforeUnmount() {
+    this.stop()
+  },
+  methods: {
+    start() {
+      this.stop()
+      this.timer = setInterval(this.next, SECONDS_PER_CARD * 1000)
+    },
+    stop() {
+      clearInterval(this.timer)
+    },
+    async next() {
+      if (document.hidden) return
+      // הגענו לעותקים: חוזרים להתחלה בלי אנימציה, ומשם ממשיכים כרגיל
+      if (this.index === customers.length) {
+        this.jumping = true
+        this.index = 0
+        await this.$nextTick()
+        if (!this.$refs.track) return
+        this.$refs.track.getBoundingClientRect() // מחיל את הקפיצה לפני שהאנימציה חוזרת
+        this.jumping = false
+      }
+      this.index++
+    }
   }
 }
 </script>
@@ -47,7 +92,7 @@ export default {
 <style scoped>
 .section {
   --h2: 2rem;
-  --tile: 11.5rem;
+  --per-view: 6;
   --gap: 1rem;
   padding-block: calc(var(--section-y) * 0.9);
 }
@@ -81,37 +126,20 @@ export default {
   color: var(--purple);
 }
 
-/* הקצוות נמוגים, כדי שהלוגואים לא ייחתכו בחדות */
 .carousel {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to left, transparent, #000 4%, #000 96%, transparent);
-  mask-image: linear-gradient(to left, transparent, #000 4%, #000 96%, transparent);
 }
 
-.track {
-  display: flex;
-  width: max-content;
-  animation: slide linear infinite;
-}
-
-/* מעבר עם העכבר עוצר, כדי שאפשר יהיה להסתכל על לוגו */
-.carousel:hover .track,
-.paused .track {
-  animation-play-state: paused;
-}
-
-/* בעברית הרשימה השנייה נמצאת משמאל, ולכן זזים ימינה בדיוק ברוחב של רשימה אחת */
-@keyframes slide {
-  to {
-    transform: translateX(50%);
-  }
-}
-
+/* צעד אחד = רוחב כרטיס ועוד רווח. בעברית הכרטיס הבא נמצא משמאל, ולכן זזים ימינה */
 ul {
-  flex: none;
   display: flex;
   gap: var(--gap);
-  padding-inline-end: var(--gap);
+  transform: translateX(calc(var(--index) * (100% + var(--gap)) / var(--per-view)));
+  transition: transform 0.6s ease-in-out;
+}
+
+ul.jumping {
+  transition: none;
 }
 
 li {
@@ -119,8 +147,8 @@ li {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--tile);
-  height: var(--tile);
+  width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  aspect-ratio: 1;
   padding: 0.625rem;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -133,10 +161,16 @@ img {
   border-radius: 6px;
 }
 
+@media (max-width: 1023px) {
+  .section {
+    --per-view: 4;
+  }
+}
+
 @media (max-width: 767px) {
   .section {
     --h2: 1.625rem;
-    --tile: 9rem;
+    --per-view: 3;
     --gap: 0.75rem;
   }
 
@@ -151,27 +185,24 @@ img {
   }
 }
 
+@media (max-width: 599px) {
+  .section {
+    --per-view: 2;
+  }
+}
+
 /* מי שביקש במערכת ההפעלה פחות תנועה מקבל רשת קבועה עם כל הלוגואים */
 @media (prefers-reduced-motion: reduce) {
   .toggle,
-  ul[aria-hidden] {
+  .copy {
     display: none;
   }
 
-  .carousel {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  .track {
-    width: auto;
-  }
-
   ul {
-    flex: 1;
     flex-wrap: wrap;
     justify-content: center;
-    padding: 0;
+    transform: none;
+    transition: none;
   }
 }
 </style>
