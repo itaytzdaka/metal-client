@@ -1,6 +1,7 @@
 import { nextTick } from 'vue';
 import { createRouter, createWebHistory, START_LOCATION } from 'vue-router';
 
+import { smoothScroll, stopScroll } from './smoothScroll';
 import Home from '../components/Home';
 import Metal from '../components/Metal';
 import Rent from '../components/Rent';
@@ -87,10 +88,23 @@ const router = createRouter({
     history: createWebHistory(process.env.BASE_URL),
     routes,
     scrollBehavior(to, from, savedPosition) {
-        if (savedPosition) return savedPosition;
-        if (to.hash) return { el: to.hash };
-        // במעבר עמוד קופצים למעלה מיד, בלי הגלילה החלקה של העוגנים
-        return { top: 0, behavior: 'instant' };
+        stopScroll();
+        const samePage = to.path === from.path && from !== START_LOCATION;
+
+        if (savedPosition) {
+            if (!samePage) return savedPosition;
+            smoothScroll(() => savedPosition.top);
+            return false;
+        }
+
+        const section = to.hash && document.getElementById(to.hash.slice(1));
+        if (!section) return { top: 0 };
+        if (from === START_LOCATION) return { el: section };
+
+        // מעמוד אחר: מתחילים מראש העמוד החדש וגוללים ממנו למקטע
+        if (!samePage) window.scrollTo(0, 0);
+        smoothScroll(() => section.getBoundingClientRect().top + window.scrollY);
+        return false;
     },
 });
 
