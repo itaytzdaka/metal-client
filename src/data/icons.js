@@ -23,6 +23,8 @@ export default {
   'calendar-day': '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="2.5"/>',
   'warning': '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
   'check': '<path d="M20 6L9 17l-5-5"/>',
+  'pause': '<path d="M8 5v14M16 5v14"/>',
+  'play': '<path d="M7 4l13 8-13 8z"/>',
   'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
   'close': '<path d="M6 6l12 12M18 6L6 18"/>',
 };
