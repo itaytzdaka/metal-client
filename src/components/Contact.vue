@@ -29,6 +29,11 @@
         <!-- תבנית המייל ב-EmailJS מצפה גם לשם משפחה. השם המלא נשלח ב-firstName -->
         <input type="hidden" name="lastName" value="">
 
+        <!-- חוק הגנת הפרטיות (סעיף 11) דורש הודעה כזו ליד כל בקשה לפרטים אישיים -->
+        <p class="privacy">מסירת הפרטים היא מרצונכם ולא חובה לפי חוק. נשתמש בהם כדי לחזור אליכם ולטפל בפנייה, והם יועברו
+          אלינו דרך שירות המיילים EmailJS. למידע על הזכות לעיין בפרטים ולתקן אותם: <router-link to="/privacy">מדיניות
+            הפרטיות</router-link>.</p>
+
         <div class="submit">
           <button type="submit" class="btn btn--primary" :aria-disabled="sending">
             {{ sending ? 'שולח…' : 'שליחה' }}
@@ -161,8 +166,14 @@ form {
 }
 
 .wide,
+.privacy,
 .submit {
   grid-column: 1 / -1;
+}
+
+.privacy {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
 }
 
 label {

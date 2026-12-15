@@ -5,6 +5,7 @@
       <nav aria-label="קישורי תחתית">
         <ul>
           <li><router-link to="/multicat">מדריך ממשק מר"מ</router-link></li>
+          <li v-for="link in legalNav" :key="link.to"><router-link :to="link.to">{{ link.label }}</router-link></li>
           <li><router-link to="/sitemap">מפת אתר</router-link></li>
         </ul>
       </nav>
@@ -13,6 +14,8 @@
 </template>
 
 <script setup>
+import { legalNav } from '../data/site'
+
 const year = new Date().getFullYear()
 </script>
 

@@ -12,6 +12,8 @@ import Motors from '../components/Motors';
 import EndYear from '../components/EndYear';
 import Multicat from '../components/Multicat';
 import Sitemap from '../components/Sitemap';
+import Accessibility from '../components/Accessibility';
+import Privacy from '../components/Privacy';
 
 const SITE_NAME = 'מיטל מחשבים';
 
@@ -81,6 +83,18 @@ const routes = [
         name: 'Sitemap',
         component: Sitemap,
         meta: { title: 'מפת אתר' }
+    },
+    {
+        path: '/accessibility',
+        name: 'Accessibility',
+        component: Accessibility,
+        meta: { title: 'הצהרת נגישות' }
+    },
+    {
+        path: '/privacy',
+        name: 'Privacy',
+        component: Privacy,
+        meta: { title: 'מדיניות פרטיות' }
     },
 ];
 

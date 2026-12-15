@@ -18,7 +18,7 @@
 
 <script>
 import PageHero from './base/PageHero.vue'
-import { mainNav } from '../data/site'
+import { mainNav, legalNav } from '../data/site'
 import { products } from '../data/products'
 
 export default {
@@ -37,7 +37,8 @@ export default {
       {
         title: 'מידע ותמיכה',
         links: [...mainNav, { to: '/multicat', label: 'מדריך ממשק מר"מ' }]
-      }
+      },
+      { title: 'נגישות ופרטיות', links: legalNav }
     ]
   }
 }
