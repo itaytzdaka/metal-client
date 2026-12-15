@@ -55,10 +55,7 @@
             <span class="icon-tile icon-tile--light">
               <BaseIcon name="download" :size="20" :stroke="2" />
             </span>
-            <div>
-              <p class="file-name">תוכנית סוף שנה {{ taxYear }}</p>
-              <p class="meta">קובץ ZIP · <router-link to="/form14.htm">לעמוד ההורדות ←</router-link></p>
-            </div>
+            
           </div>
         </div>
       </div>
