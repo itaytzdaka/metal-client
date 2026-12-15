@@ -1,3 +1,5 @@
+import { motionReduced } from '../accessibility/settings'
+
 // הגלילה החלקה המובנית בדפדפן מסתיימת תוך כ-0.7 שניות בכל מרחק, ובעמוד ארוך היא נראית כמו קפיצה.
 // כאן הזמן גדל עם המרחק, והתנועה מאיצה ומאטה בהדרגה.
 const MIN_MS = 900;
@@ -19,7 +21,7 @@ export function smoothScroll(getTop) {
         return Math.max(0, Math.min(getTop(), max));
     };
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (motionReduced()) {
         window.scrollTo(0, target());
         return;
     }

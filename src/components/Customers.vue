@@ -205,4 +205,16 @@ img {
     transition: none;
   }
 }
+
+/* אותו דבר כשבוחרים "עצירת תנועה" בתפריט הנגישות */
+[data-a11y-no-motion] .toggle,
+[data-a11y-no-motion] .copy {
+  display: none;
+}
+
+[data-a11y-no-motion] ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  transform: none;
+}
 </style>

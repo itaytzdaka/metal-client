@@ -53,9 +53,16 @@ a:hover {
   color: var(--pink);
 }
 
+/* מקום לכפתור הנגישות, שצף בפינה השמאלית התחתונה */
+@media (max-width: 1439px) {
+  .wrap {
+    padding-bottom: 5.5rem;
+  }
+}
+
 @media (max-width: 767px) {
   .wrap {
-    padding-block: 1.5rem;
+    padding-top: 1.5rem;
   }
 }
 </style>
