@@ -112,6 +112,7 @@ export default {
 </script>
 
 <style scoped>
+/* גודל בפיקסלים, כדי שהכפתור לא יגדל עם הטקסט ויסתיר יותר תוכן */
 .open {
   position: fixed;
   bottom: 1rem;
@@ -120,8 +121,8 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 56px;
+  height: 56px;
   padding: 0;
   border: 2px solid #fff;
   border-radius: 50%;
@@ -144,12 +145,12 @@ export default {
 
 .panel {
   position: fixed;
-  bottom: 5.25rem;
+  bottom: calc(56px + 1.75rem);
   left: 1rem;
   z-index: 30;
   width: min(21rem, calc(100vw - 2rem));
-  max-height: calc(100vh - 6.25rem);
-  max-height: calc(100dvh - 6.25rem);
+  max-height: calc(100vh - 56px - 2.75rem);
+  max-height: calc(100dvh - 56px - 2.75rem);
   padding: 1.125rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -167,6 +168,11 @@ export default {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+/* כפתור הסגירה נשאר ליד הכותרת גם בטקסט מוגדל */
+.head {
+  flex-wrap: nowrap;
 }
 
 h2 {

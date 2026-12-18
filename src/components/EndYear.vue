@@ -210,11 +210,12 @@ export default {
   }
 
   .dates {
-    flex-direction: column;
+    flex-flow: column nowrap;
     gap: 0.625rem;
   }
 
   .date {
+    flex-flow: row wrap;
     flex-basis: auto;
     gap: 1rem;
     padding: 1.125rem;
